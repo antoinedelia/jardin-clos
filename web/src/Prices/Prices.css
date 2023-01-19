@@ -1,0 +1,17 @@
+table.easy-table {
+    max-width: 100%;
+    background-color: transparent;
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+.easy-table {
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+table {
+    width: 100%;
+    margin-bottom: 20px;
+    border: 1px solid #e0e0e0;
+}
