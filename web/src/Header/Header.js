@@ -1,10 +1,10 @@
-import './NavBar.css';
+import './Header.css';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink, Outlet } from 'react-router-dom';
 
 
-function NavBar() {
+function Header() {
     const { t, i18n } = useTranslation();
     const [language, setLanguage] = useState(i18n.language);
 
@@ -25,7 +25,7 @@ function NavBar() {
     }
 
     return (
-        <div className="NavBar">
+        <div className="Header">
             <header>
                 <nav>
                     <NavLink className="link" to="/">{t('home')}</NavLink>
@@ -41,4 +41,4 @@ function NavBar() {
     );
 }
 
-export default NavBar;
+export default Header;

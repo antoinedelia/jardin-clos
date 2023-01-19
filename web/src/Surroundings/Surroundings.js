@@ -1,11 +1,14 @@
 import React from 'react';
 import './Surroundings.css';
+import MainLayout from '../MainLayout/MainLayout';
 
 function Surroundings() {
     return (
-        <div>
-            <h1>Surroundings</h1>
-        </div>
+        <MainLayout>
+            <div>
+                <h1>Surroundings</h1>
+            </div>
+        </MainLayout>
     );
 }
 

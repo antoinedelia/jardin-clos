@@ -9,38 +9,25 @@ import Surroundings from './Surroundings/Surroundings';
 import ErrorPage from "./ErrorPage/ErrorPage";
 import reportWebVitals from './reportWebVitals';
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import NavBar from './NavBar/NavBar';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <NavBar />,
-    errorElement: <ErrorPage />,
-    children: [
-      {
-        path: "",
-        element: <Home />,
-      },
-      {
-        path: "/home",
-        element: <Home />,
-      },
-      {
-        path: "/contact",
-        element: <Contact />,
-      },
-      {
-        path: "/prices",
-        element: <Prices />,
-      },
-      {
-        path: "/surroundings",
-        element: <Surroundings />,
-      },
-    ],
-
+    element: <Home />,
+  },
+  {
+    path: "/contact",
+    element: <Contact />,
+  },
+  {
+    path: "/prices",
+    element: <Prices />,
+  },
+  {
+    path: "/surroundings",
+    element: <Surroundings />,
   },
 ]);
 
