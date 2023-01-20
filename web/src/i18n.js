@@ -14,6 +14,8 @@ const resources = {
             "surroundings": "Surroundings",
             "prices": "Prices",
             "contact": "Contact",
+            "room-blue": "Room l'Heure Bleue",
+            "room-time": "Room l'Air du Temps",
         }
     },
     fr: {
@@ -25,6 +27,8 @@ const resources = {
             "surroundings": "Alentours",
             "prices": "Tarifs",
             "contact": "Contact",
+            "room-blue": "Chambre l'Heure Bleue",
+            "room-time": "Chambre l'Air du Temps",
         }
     }
 };
