@@ -29,6 +29,10 @@ const router = createBrowserRouter([
     path: "/surroundings",
     element: <Surroundings />,
   },
+  {
+    path: "*",
+    element: <ErrorPage />,
+  },
 ]);
 
 root.render(

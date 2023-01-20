@@ -1,5 +1,4 @@
 import './Footer.css';
-import { NavLink, Outlet } from 'react-router-dom';
 
 
 function Footer() {
@@ -7,7 +6,7 @@ function Footer() {
     return (
         <div className="Footer">
             <footer>
-                <p>© 2023</p>
+                <p>Jardin Clos | © 2023</p>
             </footer>
         </div>
     );
