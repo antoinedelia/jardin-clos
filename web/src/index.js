@@ -6,6 +6,8 @@ import Home from './Home/Home';
 import Contact from './Contact/Contact';
 import Prices from './Prices/Prices';
 import Surroundings from './Surroundings/Surroundings';
+import RoomBlue from './RoomBlue/RoomBlue';
+import RoomTime from './RoomTime/RoomTime';
 import ErrorPage from "./ErrorPage/ErrorPage";
 import reportWebVitals from './reportWebVitals';
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
@@ -28,6 +30,14 @@ const router = createBrowserRouter([
   {
     path: "/surroundings",
     element: <Surroundings />,
+  },
+  {
+    path: "/room-blue",
+    element: <RoomBlue />,
+  },
+  {
+    path: "/room-time",
+    element: <RoomTime />,
   },
   {
     path: "*",
