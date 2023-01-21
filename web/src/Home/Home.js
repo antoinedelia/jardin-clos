@@ -59,7 +59,7 @@ function Home() {
       <div>
         <h2>Reviews</h2>
         <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/place/Le+Jardin+Clos/@43.298872,1.4654126,17z/data=!4m10!3m9!1s0x12aedce987dee14d:0x6922e0c09f55f4ac!5m2!4m1!1i2!8m2!3d43.2988747!4d1.4675896!9m1!1b1">
-          <Rating name="read-only" value="5" readOnly />
+          <Rating name="read-only" value={5} readOnly />
         </a>
         <CardHeader
           avatar={<Avatar alt="Carola Garnier" {...stringAvatar('Carola Garnier')} />}
