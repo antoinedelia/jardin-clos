@@ -7,6 +7,7 @@ import { initReactI18next } from "react-i18next";
 const resources = {
     en: {
         translation: {
+            "jardin_clos": "Le Jardin Clos",
             "welcome": "Welcome to the Jardin Clos.",
             "description": "In the heart of a charming village of Lauragais, Hélène and Christophe welcome you in their guest house where you will find a nice atmosphere, suitable to calm and quietness.",
             "home": "Home",
@@ -27,6 +28,7 @@ const resources = {
     },
     fr: {
         translation: {
+            "jardin_clos": "Le Jardin Clos",
             "welcome": "Bienvenue dans la chambre d'hôtes, le Jardin Clos.",
             "description": "Au cœur d'un charmant village du Lauragais du nom de Caujac, tout près d'Auterive et de Toulouse, Hélène et Christophe vous ouvrent les portes de leur maison d'hôtes et vous accueillent chaleureusement dans une ambiance raffinée, propice au calme et à la détente.",
             "home": "Accueil",
