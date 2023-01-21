@@ -9,7 +9,7 @@ import Grid from '@mui/material/Unstable_Grid2';
 class MainLayout extends Component {
     render() {
         return (
-            <Box sx={{ flexGrow: 1 }}>
+            <Box className="mainBody" sx={{ flexGrow: 1 }}>
                 <Grid container spacing={1}>
                     <Grid xs={12}>
                         <Header />
