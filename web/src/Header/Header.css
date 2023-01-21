@@ -6,9 +6,10 @@
 
 .link {
     padding: 10px;
+    text-decoration: none;
 }
 .langButton {
-    float: right;
+    margin-left: auto;
 }
 
 header {
