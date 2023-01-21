@@ -16,7 +16,7 @@ function Prices() {
     return (
         <MainLayout>
             <h1>{t("prices")}</h1>
-            <TableContainer component={Paper}>
+            <TableContainer className='priceTable' component={Paper}>
                 <Table sx={{ minWidth: 650 }} aria-label="simple table">
                     <TableHead>
                         <TableRow>
@@ -26,16 +26,17 @@ function Prices() {
                         </TableRow>
                     </TableHead>
                     <TableBody>
-                        <TableRow key="heure-bleue" sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
+                        <TableRow className='tableRow' key="heure-bleue" sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
                             <TableCell component="th" scope="row">{t("heure_bleue")}</TableCell>
                             <TableCell align="right">90€</TableCell>
                             <TableCell align="right">{t("not_available")}</TableCell>
                         </TableRow>
-                        <TableRow key="air-temps" sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
+                        <TableRow className='tableRow' key="air-temps" sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
                             <TableCell component="th" scope="row">{t("air_temps")}</TableCell>
                             <TableCell align="right">90€</TableCell>
                             <TableCell align="right">20€</TableCell>
                         </TableRow>
+                        <TableRow></TableRow>
                     </TableBody>
                 </Table>
             </TableContainer>
