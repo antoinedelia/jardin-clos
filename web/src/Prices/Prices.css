@@ -26,3 +26,16 @@ table {
 .priceTable th, td {
   border: 1px solid rgba(224, 224, 224, 1);
 }
+
+.conditions {
+    margin: 15px 0px;
+}
+
+.room-link, .room-link:hover {
+    color: #618eba;
+    text-decoration: underline;
+}
+
+.room-link {
+    text-decoration: none;
+}

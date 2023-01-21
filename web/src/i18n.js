@@ -32,6 +32,12 @@ const resources = {
             "GPS": "GPS coordinates",
             "Latitude": "Latitude:",
             "Longitude": "Longitude:",
+            "booking_conditions": "Booking conditions",
+            "accepted_payment": "Accepted payment methods: <1>cash</1>.",
+            "check_in": "<0>Check-in between 17h and 20h.</0> Possibility to arrive earlier or later on request.",
+            "check_out": "<0>Check-out: 11AM.</0> You can of course leave your luggage for the day or enjoy the lounge waiting for your departure.",
+            "non_smoking": "The Jardin Clos is completely <1>non-smoking</1>. It is possible to smoke in the garden.",
+            "no_animals": "Pets are not allowed.",
         }
     },
     fr: {
@@ -61,6 +67,12 @@ const resources = {
             "GPS": "Coordonnées GPS",
             "Latitude": "Latitude :",
             "Longitude": "Longitude :",
+            "booking_conditions": "Conditions de réservation",
+            "accepted_payment": "Paiements acceptés : <1>espèces</1>.",
+            "check_in": "<0>Les arrivées se font de 17:00 à 20:00.</0> Possibilité d'arriver plus tôt ou plus tard sur demande.",
+            "check_out": "<0>Départ : 11 heures.</0> Vous pourrez bien sur laisser vos bagages pour la journée ou profiter du salon en attendant votre départ.",
+            "non_smoking": "Le Jardin Clos est entièrement <1>non-fumeur</1>. Il est possible de fumer dans le jardin.",
+            "no_animals": "Nos amis les animaux ne sont pas admis.",
         }
     }
 };
