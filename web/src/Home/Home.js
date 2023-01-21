@@ -43,7 +43,7 @@ function Home() {
       <div className="Home">
         <h1 className='siteTitle'>{t("jardin_clos")}</h1>
         <h2>{t("welcome")}</h2>
-        <p>{t("description")}</p>
+        <p className='left'>{t("description")}</p>
         <div className="card">
           <h2>Room 1</h2>
           <img src="room1.jpg" alt="Room 1" />

@@ -4,6 +4,13 @@
     padding: 0px 45px 45px 45px !important;
 }
 
+@media (max-width: 960px) {
+    .content {
+        margin: 20px;
+        padding: 20px !important;
+    }
+}
+
 .mainBody {
     background-image: url("https://jardinclos.fr/wp-content/uploads/2017/01/Jardin-clos-caujac-jardin-1.jpg");
     background-position: center top;

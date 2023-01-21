@@ -19,7 +19,7 @@ function Prices() {
         <MainLayout>
             <h1>{t("prices")}</h1>
             <TableContainer className='priceTable' component={Paper}>
-                <Table sx={{ minWidth: 650 }} aria-label="simple table">
+                <Table sx={{ minWidth: 300 }} aria-label="simple table">
                     <TableHead>
                         <TableRow>
                             <TableCell>{t("room")}</TableCell>
