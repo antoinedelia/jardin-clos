@@ -48,8 +48,8 @@ function Header() {
                 <nav>
                     <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
                         <NavLink className="link" to="/">{t('home')}</NavLink>
-                        <NavLink className="link" to="/room-blue">{t('room-blue')}</NavLink>
-                        <NavLink className="link" to="/room-time">{t('room-time')}</NavLink>
+                        <NavLink className="link" to="/house">{t('house')}</NavLink>
+                        <NavLink className="link" to="/rooms">{t('rooms')}</NavLink>
                         <NavLink className="link" to="/surroundings">{t('surroundings')}</NavLink>
                         <NavLink className="link" to="/prices">{t('prices')}</NavLink>
                         <NavLink className="link" to="/contact">{t('contact')}</NavLink>
@@ -87,11 +87,11 @@ function Header() {
                             <MenuItem key="home" onClick={handleCloseNavMenu}>
                                 <NavLink className="link" to="/">{t('home')}</NavLink>
                             </MenuItem>
-                            <MenuItem key="room-blue" onClick={handleCloseNavMenu}>
-                                <NavLink className="link" to="/room-blue">{t('room-blue')}</NavLink>
+                            <MenuItem key="house" onClick={handleCloseNavMenu}>
+                                <NavLink className="link" to="/house">{t('house')}</NavLink>
                             </MenuItem>
-                            <MenuItem key="room-time" onClick={handleCloseNavMenu}>
-                                <NavLink className="link" to="/room-time">{t('room-time')}</NavLink>
+                            <MenuItem key="rooms" onClick={handleCloseNavMenu}>
+                                <NavLink className="link" to="/rooms">{t('rooms')}</NavLink>
                             </MenuItem>
                             <MenuItem key="surroundings" onClick={handleCloseNavMenu}>
                                 <NavLink className="link" to="/surroundings">{t('surroundings')}</NavLink>

@@ -45,6 +45,7 @@ const resources = {
             "surroundings_canal": "The canal du Midi is a canal that connects the Garonne River to the Étang de Thau on the Mediterranean and along with the 193 km long Canal de Garonne forms the Canal des Deux Mers joining the Atlantic to the Mediterranean.\n\nIt is considered  to be one of the greatest construction works of the 17th century.\n\nIt was inscribed as a UNESCO World Heritage Site in 1996.",
             "carcassonne": "Carcassonne",
             "surroundings_carcassonne": "Carcassonne is a fortified French town in the Aude department.\n\nThe city is famous for the Cité de Carcassonne, a medieval fortress restored by the theorist and architect Eugène Viollet-le-Duc in 1853 and added to the UNESCO list of World Heritage Sites in 1997. Consequently, Carcassonne greatly profits from tourism but also counts manufacture and wine-making as some of its other key economic sectors.",
+            "house": "The house",
         }
     },
     fr: {
@@ -87,6 +88,7 @@ const resources = {
             "surroundings_canal": "Le canal du Midi est un canal français qui relie la Garonne à la mer Méditerranée.\n\nReliant Toulouse à Sète, le canal du Midi est classé au Patrimoine mondial de l'Unesco depuis 1996.",
             "carcassonne": "Carcassonne",
             "surroundings_carcassonne": "La Cité de Carcassonne est un ensemble architectural médiéval qui se trouve dans la ville française de Carcassonne dans le département de l'Aude, région du Languedoc-Roussillon-Midi-Pyrénées. Cette cité médiévale fortifiée, dont les origines remontent à la période gallo-romaine, doit sa renommée à sa double enceinte, atteignant près de 3 km de longueur et comportant cinquante-deux tours, qui domine de manière spectaculaire la vallée de l'Aude. La Cité comprend également un château (le château comtal) et une basilique (la basilique Saint-Nazaire).\n\nLa Cité de Carcassonne est, depuis 1997, classée au patrimoine mondial de l'UNESCO.",
+            "house": "La maison",
         }
     }
 };
