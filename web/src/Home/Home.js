@@ -4,6 +4,7 @@ import MainLayout from '../MainLayout/MainLayout';
 import Rating from '@mui/material/Rating';
 import Avatar from '@mui/material/Avatar';
 import CardHeader from '@mui/material/CardHeader';
+import Divider from '@mui/material/Divider';
 
 function Home() {
   const { t } = useTranslation();
@@ -54,7 +55,7 @@ function Home() {
           <p>Our deluxe room, featuring a king-size bed, balcony, and en-suite bathroom with a spa bath.</p>
         </div>
       </div>
-      <hr></hr>
+      <Divider />
       <div>
         <h2>Reviews</h2>
         <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/place/Le+Jardin+Clos/@43.298872,1.4654126,17z/data=!4m10!3m9!1s0x12aedce987dee14d:0x6922e0c09f55f4ac!5m2!4m1!1i2!8m2!3d43.2988747!4d1.4675896!9m1!1b1">
