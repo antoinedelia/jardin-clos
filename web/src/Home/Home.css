@@ -82,3 +82,17 @@ p {
 .left {
   text-align: left;
 }
+
+.allow-breaklines {
+  white-space: pre-line;
+}
+
+.w100 {
+  width: 100%;
+}
+
+figcaption {
+  text-align: center;
+  color: #4c4c4c;
+  margin: 15px 0;
+}
