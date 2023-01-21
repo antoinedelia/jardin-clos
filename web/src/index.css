@@ -17,3 +17,7 @@ code {
   src: local("PinyonScriptRegular"),
     url("./fonts/PinyonScript-Regular.ttf") format("truetype");
 }
+
+.bold {
+  font-weight: 700;
+}

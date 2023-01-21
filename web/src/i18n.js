@@ -24,6 +24,14 @@ const resources = {
             "air_temps": "L'Air du Temps",
             "not_available": "Not available",
             "includes_breakfast": "Prices include breakfast.",
+            "Contact Us": "Contact Us",
+            "Email": "Email:",
+            "Phone": "Phone:",
+            "Address": "Address:",
+            "Access": "Access",
+            "GPS": "GPS coordinates",
+            "Latitude": "Latitude:",
+            "Longitude": "Longitude:",
         }
     },
     fr: {
@@ -45,6 +53,14 @@ const resources = {
             "air_temps": "L'Air du Temps",
             "not_available": "Non disponible",
             "includes_breakfast": "Tarifs des chambres avec petit déjeuner compris.",
+            "Contact Us": "Nous contacter",
+            "Email": "Email :",
+            "Phone": "Mobile :",
+            "Address": "Adresse :",
+            "Access": "Accès",
+            "GPS": "Coordonnées GPS",
+            "Latitude": "Latitude :",
+            "Longitude": "Longitude :",
         }
     }
 };
