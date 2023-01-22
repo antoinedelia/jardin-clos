@@ -65,11 +65,11 @@ function Rooms() {
     return (
         <MainLayout>
             <h1>{t("rooms")}</h1>
-            <h2>{t("room-blue")}</h2>
+            <h2 id='room-blue'>{t("room-blue")}</h2>
             <p className='left allow-breaklines'>{t("room-blue-description")}</p>
             <Gallery images={itemDataBlue} />
             <Divider />
-            <h2>{t("room-time")}</h2>
+            <h2 id='room-time'>{t("room-time")}</h2>
             <p className='left allow-breaklines'>{t("room-time-description")}</p>
             <Gallery images={itemDataTime} />
         </MainLayout>

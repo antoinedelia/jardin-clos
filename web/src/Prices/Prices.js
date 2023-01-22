@@ -9,7 +9,7 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
-import { Link } from 'react-router-dom';
+import { HashLink as Link } from 'react-router-hash-link';
 import Divider from '@mui/material/Divider';
 
 function Prices() {
@@ -30,14 +30,14 @@ function Prices() {
                     <TableBody>
                         <TableRow className='tableRow' key="heure-bleue" sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
                             <TableCell component="th" scope="row">
-                                <Link className='room-link' to="/room-blue">{t("heure_bleue")}</Link>
+                                <Link className='room-link' to="/rooms#room-blue">{t("heure_bleue")}</Link>
                             </TableCell>
                             <TableCell align="right">90€</TableCell>
                             <TableCell align="right">{t("not_available")}</TableCell>
                         </TableRow>
                         <TableRow className='tableRow' key="air-temps" sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
                             <TableCell component="th" scope="row">
-                                <Link className='room-link' to="/room-time">{t("air_temps")}</Link>
+                                <Link className='room-link' to="/rooms#room-time">{t("air_temps")}</Link>
                             </TableCell>
                             <TableCell align="right">90€</TableCell>
                             <TableCell align="right">20€</TableCell>
