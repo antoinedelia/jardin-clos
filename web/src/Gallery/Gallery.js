@@ -8,7 +8,6 @@ import InfoIcon from '@mui/icons-material/Info';
 import { maxHeight } from '@mui/system';
 
 function Gallery(props) {
-    console.log(props)
     const items = props.images;
 
     function srcset(image, size, rows = 1, cols = 1) {
