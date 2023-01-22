@@ -46,6 +46,8 @@ const resources = {
             "carcassonne": "Carcassonne",
             "surroundings_carcassonne": "Carcassonne is a fortified French town in the Aude department.\n\nThe city is famous for the Cité de Carcassonne, a medieval fortress restored by the theorist and architect Eugène Viollet-le-Duc in 1853 and added to the UNESCO list of World Heritage Sites in 1997. Consequently, Carcassonne greatly profits from tourism but also counts manufacture and wine-making as some of its other key economic sectors.",
             "house": "The house",
+            "room-blue-description": "Located upstairs, you will access your room via a little dressing where you can put your suitcases and hang your clothes.\n\nA 25m² room with a private bathroom and a little lounge. A bed of 160cm, solid oak floor.\n\nA bathroom of 9m² equipped with a large sink, a large shower and a toilet. Hairdryer, towels and bath robes are provided.",
+            "room-time-description": "Grey and white tones for this 22m² room located upstairs, under the roof, which calls for a romantic break.\n\nDressing area to put bags and coats.\n\nA bed of 160cm. Solid oak floor and exposed beams.\n\nDirect access to a 9m² bathroom with a belle époque washbasin and bathtub, and a toilet. Hairdryer, bathrobes and towels are provided.\n\nAccess to an extra room with two 90cm beds (kids and teenagers).",
         }
     },
     fr: {
@@ -89,6 +91,8 @@ const resources = {
             "carcassonne": "Carcassonne",
             "surroundings_carcassonne": "La Cité de Carcassonne est un ensemble architectural médiéval qui se trouve dans la ville française de Carcassonne dans le département de l'Aude, région du Languedoc-Roussillon-Midi-Pyrénées. Cette cité médiévale fortifiée, dont les origines remontent à la période gallo-romaine, doit sa renommée à sa double enceinte, atteignant près de 3 km de longueur et comportant cinquante-deux tours, qui domine de manière spectaculaire la vallée de l'Aude. La Cité comprend également un château (le château comtal) et une basilique (la basilique Saint-Nazaire).\n\nLa Cité de Carcassonne est, depuis 1997, classée au patrimoine mondial de l'UNESCO.",
             "house": "La maison",
+            "room-blue-description": "Située à l'étage, vous pénétrerez par un petit dressing où vous pourrez poser vos valises et suspendre vos vêtements.\n\nChambre de 25m² avec salle d'eau privative et petit salon. Grand lit en 160cm avec deux sommiers indépendants, plancher en chêne massif.\n\nSalle de bain de 9m² équipée d'une grande vasque, un WC et une douche à l'italienne. Sont mis à disposition un sèche-cheveux, serviettes et peignoirs de bain.",
+            "room-time-description": "Tonalité de gris et de blanc pour cette chambre de 22m² située à l'étage, mansardée, qui invite à une pause romantique.\n\nCoin dressing pour poser valises et manteaux.\n\nGrand lit en 160 cm avec deux sommiers indépendants. Plancher chêne massif et poutre apparente.\n\nAccès direct à une salle de bain de 9m² avec lavabo belle époque, WC et baignoire ancienne en céramique. Sèche-cheveux, peignoirs et serviettes sont mis à disposition.\n\nAccès à une petite chambre supplémentaire avec deux lits en 90 cm (enfants et adolescents).",
         }
     }
 };

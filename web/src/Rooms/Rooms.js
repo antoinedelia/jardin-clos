@@ -6,9 +6,11 @@ function Rooms() {
     const { t } = useTranslation();
     return (
         <MainLayout>
-            <div>
-                <h1>{t("rooms")}</h1>
-            </div>
+            <h1>{t("rooms")}</h1>
+            <h2>{t("room-blue")}</h2>
+            <p className='left allow-breaklines'>{t("room-blue-description")}</p>
+            <h2>{t("room-time")}</h2>
+            <p className='left allow-breaklines'>{t("room-time-description")}</p>
         </MainLayout>
     );
 }
