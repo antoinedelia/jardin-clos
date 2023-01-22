@@ -16,6 +16,7 @@ code {
   font-family: "PinyonScriptRegular";   /*Can be any text*/
   src: local("PinyonScriptRegular"),
     url("./fonts/PinyonScript-Regular.ttf") format("truetype");
+  font-display: swap;
 }
 
 .bold {
