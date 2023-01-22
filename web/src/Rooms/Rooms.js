@@ -1,11 +1,8 @@
 import React from 'react';
 import './Rooms.css'
 import MainLayout from '../MainLayout/MainLayout';
+import Gallery from '../Gallery/Gallery';
 import { useTranslation } from 'react-i18next';
-import ImageList from '@mui/material/ImageList';
-import ImageListItem from '@mui/material/ImageListItem';
-import Box from '@mui/material/Box';
-import { maxHeight } from '@mui/system';
 import Divider from '@mui/material/Divider';
 
 function Rooms() {
@@ -65,58 +62,16 @@ function Rooms() {
         },
     ]
 
-    function srcset(image, size, rows = 1, cols = 1) {
-        return {
-            src: `${image}?w=${size * cols}&h=${size * rows}&fit=crop&auto=format`,
-            srcSet: `${image}?w=${size * cols}&h=${size * rows
-                }&fit=crop&auto=format&dpr=2 2x`,
-        };
-    }
-
     return (
         <MainLayout>
             <h1>{t("rooms")}</h1>
             <h2>{t("room-blue")}</h2>
             <p className='left allow-breaklines'>{t("room-blue-description")}</p>
-            <Box className='center' sx={{ display: { xs: 'none', md: 'flex' } }}>
-                <ImageList sx={{ width: 800, height: maxHeight }} cols={3} rowHeight={200}>
-                    {itemDataBlue.map((item) => (
-                        <ImageListItem key={item.img}>
-                            <img {...srcset(item.img, 164)} alt={item.title} loading="lazy" />
-                        </ImageListItem>
-                    ))}
-                </ImageList>
-            </Box>
-            <Box className='center' sx={{ display: { xs: 'flex', md: 'none' } }}>
-                <ImageList sx={{ width: 500, height: maxHeight }} cols={2} rowHeight={200}>
-                    {itemDataBlue.map((item) => (
-                        <ImageListItem key={item.img}>
-                            <img {...srcset(item.img, 164)} alt={item.title} loading="lazy" />
-                        </ImageListItem>
-                    ))}
-                </ImageList>
-            </Box>
+            <Gallery images={itemDataBlue} />
             <Divider />
             <h2>{t("room-time")}</h2>
             <p className='left allow-breaklines'>{t("room-time-description")}</p>
-            <Box className='center' sx={{ display: { xs: 'none', md: 'flex' } }}>
-                <ImageList sx={{ width: 800, height: maxHeight }} cols={3} rowHeight={200}>
-                    {itemDataTime.map((item) => (
-                        <ImageListItem key={item.img}>
-                            <img {...srcset(item.img, 164)} alt={item.title} loading="lazy" />
-                        </ImageListItem>
-                    ))}
-                </ImageList>
-            </Box>
-            <Box className='center' sx={{ display: { xs: 'flex', md: 'none' } }}>
-                <ImageList sx={{ width: 500, height: maxHeight }} cols={2} rowHeight={200}>
-                    {itemDataBlue.map((item) => (
-                        <ImageListItem key={item.img}>
-                            <img {...srcset(item.img, 164)} alt={item.title} loading="lazy" />
-                        </ImageListItem>
-                    ))}
-                </ImageList>
-            </Box>
+            <Gallery images={itemDataTime} />
         </MainLayout>
     );
 }
