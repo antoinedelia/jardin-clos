@@ -26,7 +26,7 @@ function Header() {
         },
         "en": {
             "opposite": "fr",
-            "switch": "🇫🇷",
+            "switch": "\u00A0\u00A0\u00A0\u00A0🇫🇷\u00A0\u00A0\u00A0\u00A0",
         },
     }
 
@@ -84,23 +84,23 @@ function Header() {
                                 display: { xs: 'block', md: 'none' },
                             }}
                         >
-                            <MenuItem key="home" onClick={handleCloseNavMenu}>
-                                <NavLink className="link" to="/">{t('home')}</NavLink>
+                            <MenuItem key="home" component={NavLink} to="/" onClick={handleCloseNavMenu}>
+                                <span className="link">{t('home')}</span>
                             </MenuItem>
-                            <MenuItem key="house" onClick={handleCloseNavMenu}>
-                                <NavLink className="link" to="/house">{t('house')}</NavLink>
+                            <MenuItem key="house" component={NavLink} to="/house" onClick={handleCloseNavMenu}>
+                                <span className="link">{t('house')}</span>
                             </MenuItem>
-                            <MenuItem key="rooms" onClick={handleCloseNavMenu}>
-                                <NavLink className="link" to="/rooms">{t('rooms')}</NavLink>
+                            <MenuItem key="rooms" component={NavLink} to="/rooms" onClick={handleCloseNavMenu}>
+                                <span className="link">{t('rooms')}</span>
                             </MenuItem>
-                            <MenuItem key="surroundings" onClick={handleCloseNavMenu}>
-                                <NavLink className="link" to="/surroundings">{t('surroundings')}</NavLink>
+                            <MenuItem key="surroundings" component={NavLink} to="/surroundings" onClick={handleCloseNavMenu}>
+                                <span className="link">{t('surroundings')}</span>
                             </MenuItem>
-                            <MenuItem key="prices" onClick={handleCloseNavMenu}>
-                                <NavLink className="link" to="/prices">{t('prices')}</NavLink>
+                            <MenuItem key="prices" component={NavLink} to="/prices" onClick={handleCloseNavMenu}>
+                                <span className="link">{t('prices')}</span>
                             </MenuItem>
-                            <MenuItem key="contact" onClick={handleCloseNavMenu}>
-                                <NavLink className="link" to="/contact">{t('contact')}</NavLink>
+                            <MenuItem key="contact" component={NavLink} to="/contact" onClick={handleCloseNavMenu}>
+                                <span className="link">{t('contact')}</span>
                             </MenuItem>
                         </Menu>
                         <button className='langButton' onClick={() => changeLanguage(lang_dict[language]["opposite"])}>{lang_dict[language]["switch"]}</button>
