@@ -1,13 +1,14 @@
 import React from 'react';
+import './Gallery.css';
 import ImageList from '@mui/material/ImageList';
 import ImageListItem from '@mui/material/ImageListItem';
 import Box from '@mui/material/Box';
 import ImageListItemBar from '@mui/material/ImageListItemBar';
-import IconButton from '@mui/material/IconButton';
-import InfoIcon from '@mui/icons-material/Info';
 import { maxHeight } from '@mui/system';
 import Lightbox from "yet-another-react-lightbox";
 import Captions from "yet-another-react-lightbox/plugins/captions";
+import Zoom from "yet-another-react-lightbox/plugins/zoom";
+import Fullscreen from "yet-another-react-lightbox/plugins/fullscreen";
 import "yet-another-react-lightbox/styles.css";
 import "yet-another-react-lightbox/plugins/captions.css";
 
@@ -48,21 +49,14 @@ function Gallery(props) {
                         { src: item.img, title: item.title }
                     ))
                 }
-                plugins={[Captions]}
+                plugins={[Captions, Zoom, Fullscreen]}
             />
             <Box className='center' sx={{ display: { xs: 'none', md: 'flex' } }}>
                 <ImageList sx={{ width: 800, height: maxHeight }} cols={3} rowHeight={200}>
                     {items.map((item) => (
-                        <ImageListItem key={item.img}>
+                        <ImageListItem className='imageGallery' onClick={() => handleOpen(item.title)} key={item.img}>
                             <img {...srcset(item.img, 164)} alt={item.title} loading="lazy" />
-                            <ImageListItemBar
-                                title={item.title}
-                                actionIcon={
-                                    <IconButton onClick={() => handleOpen(item.title)} sx={{ color: 'rgba(255, 255, 255, 0.54)' }} aria-label={`info about ${item.title}`}>
-                                        <InfoIcon />
-                                    </IconButton>
-                                }
-                            />
+                            <ImageListItemBar title={item.title} />
                         </ImageListItem>
                     ))}
                 </ImageList>
@@ -70,16 +64,9 @@ function Gallery(props) {
             <Box className='center' sx={{ display: { xs: 'flex', md: 'none' } }}>
                 <ImageList sx={{ width: 500, height: maxHeight }} cols={2} rowHeight={200}>
                     {items.map((item) => (
-                        <ImageListItem key={item.img}>
+                        <ImageListItem className='imageGallery' onClick={() => handleOpen(item.title)} key={item.img}>
                             <img {...srcset(item.img, 164)} alt={item.title} loading="lazy" />
-                            <ImageListItemBar
-                                title={item.title}
-                                actionIcon={
-                                    <IconButton onClick={() => handleOpen(item.title)} sx={{ color: 'rgba(255, 255, 255, 0.54)' }} aria-label={`info about ${item.title}`}>
-                                        <InfoIcon />
-                                    </IconButton>
-                                }
-                            />
+                            <ImageListItemBar title={item.title} />
                         </ImageListItem>
                     ))}
                 </ImageList>
