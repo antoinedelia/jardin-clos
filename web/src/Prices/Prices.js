@@ -32,14 +32,14 @@ function Prices() {
                             <TableCell component="th" scope="row">
                                 <Link className='room-link' to="/rooms#room-blue">{t("heure_bleue")}</Link>
                             </TableCell>
-                            <TableCell align="right">90€</TableCell>
+                            <TableCell align="right">100€</TableCell>
                             <TableCell align="right">{t("not_available")}</TableCell>
                         </TableRow>
                         <TableRow className='tableRow' key="air-temps" sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
                             <TableCell component="th" scope="row">
                                 <Link className='room-link' to="/rooms#room-time">{t("air_temps")}</Link>
                             </TableCell>
-                            <TableCell align="right">90€</TableCell>
+                            <TableCell align="right">100€</TableCell>
                             <TableCell align="right">20€</TableCell>
                         </TableRow>
                         <TableRow></TableRow>
