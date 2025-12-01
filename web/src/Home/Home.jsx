@@ -7,6 +7,13 @@ import CardHeader from '@mui/material/CardHeader';
 import Divider from '@mui/material/Divider';
 import Gallery from '../Gallery/Gallery';
 
+import home1 from '../images/home/home-1.jpg';
+import home2 from '../images/home/home-2.jpg';
+import home3 from '../images/home/home-3.jpg';
+import home4 from '../images/home/home-4.jpg';
+import home5 from '../images/home/home-5.jpg';
+import home6 from '../images/home/home-6.jpg';
+
 function Home() {
   const { t } = useTranslation();
 
@@ -41,27 +48,27 @@ function Home() {
 
   const itemDataHome = [
     {
-      img: require('../images/home/home-1.jpg'),
+      img: home1,
       title: 'Jardin',
     },
     {
-      img: require('../images/home/home-2.jpg'),
+      img: home2,
       title: 'Ange',
     },
     {
-      img: require('../images/home/home-3.jpg'),
+      img: home3,
       title: 'Salon et baby-foot',
     },
     {
-      img: require('../images/home/home-4.jpg'),
+      img: home4,
       title: 'Extérieur piscine',
     },
     {
-      img: require('../images/home/home-5.jpg'),
+      img: home5,
       title: 'Extérieur devanture',
     },
     {
-      img: require('../images/home/home-6.jpg'),
+      img: home6,
       title: 'Extérieur canapé',
     },
   ]
