@@ -14,6 +14,7 @@ jobs:
     permissions:
       id-token: write
       contents: read
+      pull-requests: read
 
     # Use the Bash shell regardless whether the GitHub Actions runner is ubuntu-latest, macos-latest, or windows-latest
     defaults:
@@ -22,9 +23,9 @@ jobs:
         working-directory: web
 
     steps:
-    - uses: actions/checkout@v3
-    - uses: dorny/paths-filter@v2
-      id: filter
+    - uses: actions/checkout@v6
+    - uses: dorny/paths-filter@v3
+      id: filter-jardin-clos
       with:
         filters: |
           web:
@@ -34,12 +35,12 @@ jobs:
 
     # Checkout the repository to the GitHub Actions runner
     - name: Checkout
-      uses: actions/checkout@v2
+      uses: actions/checkout@v6
 
     # Install the latest version of Terraform CLI and configure the Terraform CLI configuration file with a Terraform Cloud user API token
     - name: Setup Terraform
       if: steps.filter.outputs.terraform == 'true'
-      uses: hashicorp/setup-terraform@v1
+      uses: hashicorp/setup-terraform@v3
       with:
         cli_config_credentials_token: ${{ secrets.TF_API_TOKEN }}
 
@@ -70,9 +71,9 @@ jobs:
 
     - name: Build
       if: steps.filter.outputs.web == 'true'
-      uses: actions/setup-node@v2
+      uses: actions/setup-node@v6
       with:
-        node-version: '16'
+        node-version: '24'
         cache: 'npm'
         cache-dependency-path: '**/package-lock.json'
       
@@ -98,7 +99,7 @@ jobs:
 
     - name: Configure AWS credentials
       if: steps.filter.outputs.web == 'true'
-      uses: aws-actions/configure-aws-credentials@v1
+      uses: aws-actions/configure-aws-credentials@v5
       with:
         role-to-assume: arn:aws:iam::646082475080:role/jardin-clos-github-role
         aws-region: eu-west-1

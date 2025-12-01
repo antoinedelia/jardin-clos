@@ -4,63 +4,78 @@ import Gallery from '../Gallery/Gallery';
 import { useTranslation } from 'react-i18next';
 import Divider from '@mui/material/Divider';
 
+import lounge1 from '../images/house/lounge-1.jpg';
+import lounge2 from '../images/house/lounge-2.jpg';
+import lounge3 from '../images/house/lounge-3.jpg';
+import lounge4 from '../images/house/lounge-4.jpg';
+import lounge5 from '../images/house/lounge-5.jpg';
+import lounge6 from '../images/house/lounge-6.jpg';
+import lounge7 from '../images/house/lounge-7.jpeg';
+
+import garden1 from '../images/house/garden-1.jpg';
+import garden2 from '../images/house/garden-2.jpg';
+import garden3 from '../images/house/garden-3.jpg';
+import garden4 from '../images/house/garden-4.jpg';
+import garden5 from '../images/house/garden-5.jpg';
+import garden6 from '../images/house/garden-6.jpg';
+
 function House() {
     const { t } = useTranslation();
 
     const itemDataLounge = [
         {
-            img: require('../images/house/lounge-1.jpg'),
+            img: lounge1,
             title: 'Salon - Canapé',
         },
         {
-            img: require('../images/house/lounge-2.jpg'),
+            img: lounge2,
             title: 'Salon - Télévision',
         },
         {
-            img: require('../images/house/lounge-3.jpg'),
+            img: lounge3,
             title: 'Salon - Baby-foot',
         },
         {
-            img: require('../images/house/lounge-4.jpg'),
+            img: lounge4,
             title: 'Coin bureau',
         },
         {
-            img: require('../images/house/lounge-5.jpg'),
+            img: lounge5,
             title: 'Coin bureau 2',
         },
         {
-            img: require('../images/house/lounge-6.jpg'),
+            img: lounge6,
             title: 'Baby-foot',
         },
         {
-            img: require('../images/house/lounge-7.jpeg'),
+            img: lounge7,
             title: 'Cuisine - Petit-déjeuner',
         },
     ]
 
     const itemDataGarden = [
         {
-            img: require('../images/house/garden-1.jpg'),
+            img: garden1,
             title: 'Piscine',
         },
         {
-            img: require('../images/house/garden-2.jpg'),
+            img: garden2,
             title: 'Hamac',
         },
         {
-            img: require('../images/house/garden-3.jpg'),
+            img: garden3,
             title: 'Fleurs',
         },
         {
-            img: require('../images/house/garden-4.jpg'),
+            img: garden4,
             title: 'Entrée',
         },
         {
-            img: require('../images/house/garden-5.jpg'),
+            img: garden5,
             title: 'Puits',
         },
         {
-            img: require('../images/house/garden-6.jpg'),
+            img: garden6,
             title: 'Maison',
         },
     ]
