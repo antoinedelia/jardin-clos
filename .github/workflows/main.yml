@@ -46,6 +46,7 @@ jobs:
       with:
         role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
         aws-region: ${{ env.AWS_REGION }}
+        output-env-credentials: true
 
     # Install the latest version of Terraform CLI
     - name: Setup Terraform
