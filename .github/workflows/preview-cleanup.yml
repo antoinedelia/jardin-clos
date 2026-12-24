@@ -1,39 +1,61 @@
 name: 'PR Preview cleanup'
 
-# pull_request workflows don't run on pull requests with merge conflicts, which
-# would leave their preview online. pull_request_target does, but it has write
-# access even for forks: never check out or run code from the pull request here.
+# Removes the previews of closed pull requests. This doesn't run when a pull
+# request closes: pull_request is skipped on merge conflicts, and GitHub blocks
+# pull_request_target by default on public repositories.
 on:
-  pull_request_target:
-    types: [closed]
+  push:
+    branches: [main]
+  schedule:
+  - cron: '17 4 * * *'
+  workflow_dispatch:
 
-# Same group as preview.yml, to wait for a deploy in progress
 concurrency:
-  group: preview-${{ github.event.number }}
+  group: preview-cleanup
 
 permissions: {}
 
 jobs:
   remove:
-    name: 'Remove preview'
+    name: 'Remove closed previews'
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pull-requests: write
+      pull-requests: read
     steps:
     - uses: actions/checkout@v7
       with:
         ref: gh-pages
 
-    - name: Look for a preview
-      id: preview
+    - name: Remove previews of closed pull requests
       env:
-        DIR: pr-preview/pr-${{ github.event.number }}
+        GH_TOKEN: ${{ github.token }}
       run: |
-        if [ -d "$DIR" ]; then exists=true; else exists=false; fi
-        echo "exists=$exists" | tee -a "$GITHUB_OUTPUT"
+        shopt -s nullglob
+        for dir in pr-preview/pr-*/; do
+          number="${dir#pr-preview/pr-}"
+          number="${number%/}"
+          # An API error stops the job here, before anything is pushed
+          state="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$number" --jq .state)"
+          echo "#$number: $state"
+          if [ "$state" = closed ]; then
+            git rm -r --quiet "$dir"
+          fi
+        done
 
-    - uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976 # v1.8.2
-      if: steps.preview.outputs.exists == 'true'
-      with:
-        action: remove
+        if git diff --cached --quiet; then
+          echo "Nothing to remove"
+          exit 0
+        fi
+
+        git config user.name 'github-actions[bot]'
+        git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+        git commit --quiet -m 'Remove previews of closed pull requests'
+
+        # A preview may be deployed in the meantime
+        for _ in 1 2 3; do
+          if git push origin HEAD:gh-pages; then exit 0; fi
+          git pull --quiet --rebase origin gh-pages
+        done
+        echo "::error::Could not push to gh-pages"
+        exit 1
