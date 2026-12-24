@@ -98,11 +98,11 @@ jobs:
       run: npm run build --if-present
 
     - name: Deploy to AWS
-      if: steps.filter.outputs.web == 'true'
+      if: steps.filter.outputs.web == 'true' && github.ref == 'refs/heads/master' && github.event_name == 'push'
       run: |
           aws s3 sync ./dist s3://${{ secrets.AWS_S3_BUCKET }} --delete
 
     - name: Invalidate cache for Cloudfront distribution
-      if: steps.filter.outputs.web == 'true'
+      if: steps.filter.outputs.web == 'true' && github.ref == 'refs/heads/master' && github.event_name == 'push'
       run: |
         for id in $(aws cloudfront list-distributions --query "DistributionList.Items[*].{id:Id,origin:Origins.Items[0].Id}[?origin=='${{ secrets.AWS_S3_BUCKET }}'].id" --output text);do aws cloudfront create-invalidation --distribution-id $id --paths "/*";done;
