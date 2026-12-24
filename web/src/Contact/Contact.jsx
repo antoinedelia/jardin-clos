@@ -18,8 +18,8 @@ function Contact() {
           <dd>{contactDetails.address}</dd>
           <dt>{t('GPS')}</dt>
           <dd>
-            {t('Latitude')} 43.298990<br />
-            {t('Longitude')} 1.467906
+            {t('Latitude')} {contactDetails.latitude.toFixed(6)}<br />
+            {t('Longitude')} {contactDetails.longitude.toFixed(6)}
           </dd>
         </dl>
         <iframe

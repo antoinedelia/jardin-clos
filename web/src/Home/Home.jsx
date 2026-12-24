@@ -1,10 +1,11 @@
 import './Home.css';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import Button from '@mui/material/Button';
 import Rating from '@mui/material/Rating';
 import Gallery from '../Gallery/Gallery';
 import rooms from '../rooms';
+import usePageLinks from '../usePageLinks';
 
 import home1 from '../images/home/home-1.jpg';
 import home2 from '../images/home/home-2.jpg';
@@ -32,6 +33,7 @@ const reviews = [
 
 function Home() {
   const { t } = useTranslation();
+  const { linkTo } = usePageLinks();
 
   return (
     <>
@@ -42,8 +44,8 @@ function Home() {
             <h1>{t('jardin_clos')}</h1>
             <p>{t('tagline')}</p>
             <div className="hero-actions">
-              <Button variant="contained" component={Link} to="/contact">{t('book_button')}</Button>
-              <Button className="hero-secondary" component={Link} to="/rooms">{t('see_rooms')}</Button>
+              <Button variant="contained" component={Link} to={linkTo('contact')}>{t('book_button')}</Button>
+              <Button className="hero-secondary" component={Link} to={linkTo('rooms')}>{t('see_rooms')}</Button>
             </div>
           </div>
         </section>
@@ -61,7 +63,7 @@ function Home() {
         <h2>{t('rooms')}</h2>
         <div className="room-cards">
           {rooms.map((room) => (
-            <Link key={room.id} className="room-card" to={`/rooms#${room.id}`}>
+            <Link key={room.id} className="room-card" to={`${linkTo('rooms')}#${room.id}`}>
               <div className="room-card-photo">
                 <img src={room.images[0].img} alt="" loading="lazy" />
               </div>

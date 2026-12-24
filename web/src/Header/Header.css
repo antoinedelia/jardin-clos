@@ -55,21 +55,18 @@
   display: flex;
 }
 
-.header-languages button {
+.header-languages a {
   padding: 8px;
-  border: 0;
-  background: none;
   color: var(--mui-palette-text-secondary);
-  font: inherit;
   font-size: 0.875rem;
-  cursor: pointer;
+  text-decoration: none;
 }
 
-.header-languages button + button {
+.header-languages a + a {
   border-left: 1px solid var(--mui-palette-divider);
 }
 
-.header-languages button[aria-pressed="true"] {
+.header-languages a[aria-current="true"] {
   color: var(--mui-palette-text-primary);
   font-weight: 700;
 }
