@@ -49,7 +49,10 @@ const router = createBrowserRouter([
     path: "*",
     element: <ErrorPage />,
   },
-]);
+], {
+  // "/" in production, a subfolder in pull request previews
+  basename: import.meta.env.BASE_URL,
+});
 
 root.render(
   <React.StrictMode>
