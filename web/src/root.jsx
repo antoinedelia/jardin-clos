@@ -6,6 +6,7 @@ import { ThemeProvider } from '@mui/material/styles';
 import '@fontsource-variable/mulish/wght.css';
 import '@fontsource/cormorant-garamond/500.css';
 import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/pinyon-script/400.css';
 import './index.css';
 import translations from './i18n';
 import { getLanguage } from './pages';

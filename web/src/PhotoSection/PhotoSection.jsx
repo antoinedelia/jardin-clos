@@ -1,11 +1,11 @@
 import './PhotoSection.css';
 import Gallery from '../Gallery/Gallery';
 
-// A title, its photos, and the text with optional key facts beside it
+// An optional title, its photos, and the text with optional key facts beside it
 function PhotoSection({ id, title, description, images, facts }) {
   return (
     <section className="section container" id={id}>
-      <h2>{title}</h2>
+      {title && <h2>{title}</h2>}
       <div className="photo-section-gallery">
         <Gallery images={images} />
       </div>

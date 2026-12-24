@@ -22,7 +22,7 @@ function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const links = LINKS.map((name) => (
-    <NavLink key={name} className="nav-link" to={linkTo(name)} end onClick={() => setMenuOpen(false)}>
+    <NavLink key={name} className="nav-link" to={linkTo(name)} end={name === 'home'} onClick={() => setMenuOpen(false)}>
       {t(name)}
     </NavLink>
   ));

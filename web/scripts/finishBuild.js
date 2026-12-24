@@ -1,6 +1,6 @@
 import { cp, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { LANGUAGES, NOT_FOUND_PATH, SITE_URL, pages } from '../src/pages.js';
+import { LANGUAGES, NOT_FOUND_PATH, SITE_URL, pagePaths, pages } from '../src/pages.js';
 
 // Runs after the pages are rendered, and leaves in dist/ exactly what gets uploaded
 export default async function finishBuild({ reactRouterConfig }) {
@@ -25,9 +25,11 @@ export default async function finishBuild({ reactRouterConfig }) {
 
   await writeFile(path.join(buildDirectory, 'sitemap.xml'), getSitemap());
 
-  // Catches a page that was silently rendered empty
-  const home = await readFile(path.join(buildDirectory, 'index.html'), 'utf8');
-  if (!home.includes('<h1')) throw new Error('The home page was not pre-rendered');
+  // Catches pages that were silently written without their content
+  for (const file of [...pagePaths.map((page) => `${page}index.html`), '404.html']) {
+    const html = await readFile(path.join(buildDirectory, file), 'utf8');
+    if (!html.includes('<h1')) throw new Error(`${file} was not pre-rendered`);
+  }
 }
 
 function getSitemap() {

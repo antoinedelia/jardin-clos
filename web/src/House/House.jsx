@@ -1,38 +1,38 @@
 import { useTranslation } from 'react-i18next';
 import PhotoSection from '../PhotoSection/PhotoSection';
 
-import lounge1 from '../images/house/lounge-1.jpg';
-import lounge2 from '../images/house/lounge-2.jpg';
-import lounge3 from '../images/house/lounge-3.jpg';
-import lounge4 from '../images/house/lounge-4.jpg';
-import lounge5 from '../images/house/lounge-5.jpg';
-import lounge6 from '../images/house/lounge-6.jpg';
-import lounge7 from '../images/house/lounge-7.jpeg';
+import lounge1 from '../images/house/lounge-1.jpg?photo';
+import lounge2 from '../images/house/lounge-2.jpg?photo';
+import lounge3 from '../images/house/lounge-3.jpg?photo';
+import lounge4 from '../images/house/lounge-4.jpg?photo';
+import lounge5 from '../images/house/lounge-5.jpg?photo';
+import lounge6 from '../images/house/lounge-6.jpg?photo';
+import lounge7 from '../images/house/lounge-7.jpeg?photo';
 
-import garden1 from '../images/house/garden-1.jpg';
-import garden2 from '../images/house/garden-2.jpg';
-import garden3 from '../images/house/garden-3.jpg';
-import garden4 from '../images/house/garden-4.jpg';
-import garden5 from '../images/house/garden-5.jpg';
-import garden6 from '../images/house/garden-6.jpg';
+import garden1 from '../images/house/garden-1.jpg?photo';
+import garden2 from '../images/house/garden-2.jpg?photo';
+import garden3 from '../images/house/garden-3.jpg?photo';
+import garden4 from '../images/house/garden-4.jpg?photo';
+import garden5 from '../images/house/garden-5.jpg?photo';
+import garden6 from '../images/house/garden-6.jpg?photo';
 
 const loungeImages = [
-  { img: lounge1, title: 'Salon - Canapé' },
-  { img: lounge2, title: 'Salon - Télévision' },
-  { img: lounge3, title: 'Salon - Baby-foot' },
-  { img: lounge4, title: 'Coin bureau' },
-  { img: lounge5, title: 'Coin bureau 2' },
-  { img: lounge6, title: 'Baby-foot' },
-  { img: lounge7, title: 'Cuisine - Petit-déjeuner' },
+  { img: lounge1, title: 'photo_lounge_1' },
+  { img: lounge2, title: 'photo_lounge_2' },
+  { img: lounge3, title: 'photo_lounge_3' },
+  { img: lounge4, title: 'photo_lounge_4' },
+  { img: lounge5, title: 'photo_lounge_5' },
+  { img: lounge6, title: 'photo_lounge_6' },
+  { img: lounge7, title: 'photo_lounge_7' },
 ];
 
 const gardenImages = [
-  { img: garden1, title: 'Piscine' },
-  { img: garden2, title: 'Hamac' },
-  { img: garden3, title: 'Fleurs' },
-  { img: garden4, title: 'Entrée' },
-  { img: garden5, title: 'Puits' },
-  { img: garden6, title: 'Maison' },
+  { img: garden1, title: 'photo_garden_1' },
+  { img: garden2, title: 'photo_garden_2' },
+  { img: garden3, title: 'photo_garden_3' },
+  { img: garden4, title: 'photo_garden_4' },
+  { img: garden5, title: 'photo_garden_5' },
+  { img: garden6, title: 'photo_garden_6' },
 ];
 
 function House() {
@@ -40,7 +40,7 @@ function House() {
 
   return (
     <>
-      <h1 className="page-title container">{t('house')}</h1>
+      <h1 className="page-title container">{t('heading_house')}</h1>
       <PhotoSection
         id="lounge"
         title={t('lounge')}

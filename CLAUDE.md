@@ -52,11 +52,13 @@ terraform plan    # needs TF_VAR_domain_name and TF_VAR_bucket_name
 **Translations.** All French and English text lives inline in `web/src/i18n.js`; keep both languages in sync. The language comes from the address: French at `/`, English under `/en/`.
 - `\n\n` in a string only renders as paragraphs if the element has the `allow-breaklines` class.
 - Strings used with `<Trans>` (see `Prices.jsx`) contain indexed tags such as `<1>…</1>`, which refer to the position of the child node in the JSX. Changing the JSX structure means updating the indexes in both languages.
-- Gallery image titles are hardcoded in French rather than translated.
+- Photo descriptions are the `photo_*` keys, used as `alt` text and as captions in the lightbox.
 
-**Rooms.** `src/rooms.js` holds the prices, sizes, key facts and photos used by Home, Rooms and Prices. A room's `id` is also its anchor: `/chambres/#room-blue` and `/chambres/#room-time`. Phone, email and address are in `src/contactDetails.js`.
+**Rooms.** `src/rooms.js` holds the prices, sizes, key facts and photos used by Home, Rooms, Room and Prices. A room's `id` is also the name of its page in `pages.js`, and both rooms share the `Room` component. `/chambres/` only shows cards (`RoomCards`), so that the texts aren't on two pages. Phone, email and address are in `src/contactDetails.js`.
 
-**Gallery.** `Gallery` takes `images` as `[{ img, title }]`. Its grid shows one large photo, two beside it and the rest in one row, so it needs 6 or 7 images (the size of that last row must divide 12). `PhotoSection` combines a title, a gallery and a text; House and Rooms are built from it.
+**Photos.** Import them with `?photo` (`import photo from './photo.jpg?photo'`) and show them with `<Photo img={photo} sizes="...">`. The build then makes WebP files in several widths, as set in `vite.config.js`.
+
+**Gallery.** `Gallery` takes `images` as `[{ img, title }]`, where `title` is a translation key. Its grid shows one large photo, two beside it and the rest in one row, so it needs 6 or 7 images (the size of that last row must divide 12). `PhotoSection` combines a title, a gallery and a text; House and Room are built from it.
 
 **Styling.** MUI components plus one plain CSS file per component. Colours are defined once in `src/theme.js` and used in CSS as `var(--mui-palette-*)`; fonts, spacing variables and shared classes (`container`, `section`, `page-title`, `prose`, `allow-breaklines`) are in `src/index.css`.
 - The CSS is global, not scoped.
