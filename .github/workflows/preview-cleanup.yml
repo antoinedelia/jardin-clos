@@ -1,0 +1,39 @@
+name: 'PR Preview cleanup'
+
+# pull_request workflows don't run on pull requests with merge conflicts, which
+# would leave their preview online. pull_request_target does, but it has write
+# access even for forks: never check out or run code from the pull request here.
+on:
+  pull_request_target:
+    types: [closed]
+
+# Same group as preview.yml, to wait for a deploy in progress
+concurrency:
+  group: preview-${{ github.event.number }}
+
+permissions: {}
+
+jobs:
+  remove:
+    name: 'Remove preview'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        ref: gh-pages
+
+    - name: Look for a preview
+      id: preview
+      env:
+        DIR: pr-preview/pr-${{ github.event.number }}
+      run: |
+        if [ -d "$DIR" ]; then exists=true; else exists=false; fi
+        echo "exists=$exists" | tee -a "$GITHUB_OUTPUT"
+
+    - uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976 # v1.8.2
+      if: steps.preview.outputs.exists == 'true'
+      with:
+        action: remove
