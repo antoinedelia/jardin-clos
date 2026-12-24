@@ -1,114 +1,85 @@
-import React from 'react';
 import './Header.css';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { NavLink } from 'react-router-dom';
-import Menu from '@mui/material/Menu';
-import MenuItem from '@mui/material/MenuItem';
-import MenuIcon from '@mui/icons-material/Menu';
-import Box from '@mui/material/Box';
+import { Link, NavLink } from 'react-router-dom';
+import Drawer from '@mui/material/Drawer';
 import IconButton from '@mui/material/IconButton';
+import CloseIcon from '@mui/icons-material/Close';
+import MenuIcon from '@mui/icons-material/Menu';
 
+const LINKS = [
+  { to: '/', label: 'home' },
+  { to: '/house', label: 'house' },
+  { to: '/rooms', label: 'rooms' },
+  { to: '/surroundings', label: 'surroundings' },
+  { to: '/prices', label: 'prices' },
+  { to: '/contact', label: 'contact' },
+];
+
+const LANGUAGES = [
+  { code: 'fr', label: 'Français' },
+  { code: 'en', label: 'English' },
+];
 
 function Header() {
-    const { t, i18n } = useTranslation();
-    const [language, setLanguage] = useState(i18n.language);
+  const { t, i18n } = useTranslation();
+  const [menuOpen, setMenuOpen] = useState(false);
 
-    const changeLanguage = (lng) => {
-        setLanguage(lng);
-        i18n.changeLanguage(lng);
-    };
+  const links = LINKS.map(({ to, label }) => (
+    <NavLink key={to} className="nav-link" to={to} onClick={() => setMenuOpen(false)}>
+      {t(label)}
+    </NavLink>
+  ));
 
-    const lang_dict = {
-        "fr": {
-            "opposite": "en",
-            "switch": "🇺🇸 / 🇬🇧",
-        },
-        "en": {
-            "opposite": "fr",
-            "switch": "\u00A0\u00A0\u00A0\u00A0🇫🇷\u00A0\u00A0\u00A0\u00A0",
-        },
-    }
+  return (
+    <header className="header">
+      <div className="container header-content">
+        <Link className="header-brand" to="/">{t('jardin_clos')}</Link>
 
-    const [anchorElNav, setAnchorElNav] = React.useState(null);
+        <nav className="header-nav" aria-label={t('menu')}>{links}</nav>
 
-    const handleOpenNavMenu = (event) => {
-        setAnchorElNav(event.currentTarget);
-    };
-
-    const handleCloseNavMenu = () => {
-        setAnchorElNav(null);
-    };
-
-
-    return (
-
-        <div className="Header">
-            <header>
-                <nav>
-                    <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
-                        <NavLink className="link" to="/">{t('home')}</NavLink>
-                        <NavLink className="link" to="/house">{t('house')}</NavLink>
-                        <NavLink className="link" to="/rooms">{t('rooms')}</NavLink>
-                        <NavLink className="link" to="/surroundings">{t('surroundings')}</NavLink>
-                        <NavLink className="link" to="/prices">{t('prices')}</NavLink>
-                        <NavLink className="link" to="/contact">{t('contact')}</NavLink>
-                        <button className='langButton' onClick={() => changeLanguage(lang_dict[language]["opposite"])}>{lang_dict[language]["switch"]}</button>
-                    </Box>
-                    <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' } }}>
-                        <IconButton
-                            size="large"
-                            aria-label="account of current user"
-                            aria-controls="menu-appbar"
-                            aria-haspopup="true"
-                            onClick={handleOpenNavMenu}
-                            color="inherit"
-                        >
-                            <MenuIcon />
-                        </IconButton>
-                        <Menu
-                            id="menu-appbar"
-                            anchorEl={anchorElNav}
-                            anchorOrigin={{
-                                vertical: 'bottom',
-                                horizontal: 'left',
-                            }}
-                            keepMounted
-                            transformOrigin={{
-                                vertical: 'top',
-                                horizontal: 'left',
-                            }}
-                            open={Boolean(anchorElNav)}
-                            onClose={handleCloseNavMenu}
-                            sx={{
-                                display: { xs: 'block', md: 'none' },
-                            }}
-                        >
-                            <MenuItem key="home" component={NavLink} to="/" onClick={handleCloseNavMenu}>
-                                <span className="link">{t('home')}</span>
-                            </MenuItem>
-                            <MenuItem key="house" component={NavLink} to="/house" onClick={handleCloseNavMenu}>
-                                <span className="link">{t('house')}</span>
-                            </MenuItem>
-                            <MenuItem key="rooms" component={NavLink} to="/rooms" onClick={handleCloseNavMenu}>
-                                <span className="link">{t('rooms')}</span>
-                            </MenuItem>
-                            <MenuItem key="surroundings" component={NavLink} to="/surroundings" onClick={handleCloseNavMenu}>
-                                <span className="link">{t('surroundings')}</span>
-                            </MenuItem>
-                            <MenuItem key="prices" component={NavLink} to="/prices" onClick={handleCloseNavMenu}>
-                                <span className="link">{t('prices')}</span>
-                            </MenuItem>
-                            <MenuItem key="contact" component={NavLink} to="/contact" onClick={handleCloseNavMenu}>
-                                <span className="link">{t('contact')}</span>
-                            </MenuItem>
-                        </Menu>
-                        <button className='langButton' onClick={() => changeLanguage(lang_dict[language]["opposite"])}>{lang_dict[language]["switch"]}</button>
-                    </Box>
-                </nav>
-            </header>
+        <div className="header-languages">
+          {LANGUAGES.map(({ code, label }) => (
+            <button
+              key={code}
+              type="button"
+              lang={code}
+              aria-label={label}
+              aria-pressed={i18n.language === code}
+              onClick={() => i18n.changeLanguage(code)}
+            >
+              {code.toUpperCase()}
+            </button>
+          ))}
         </div>
-    );
+
+        <IconButton
+          className="header-menu-button"
+          color="inherit"
+          edge="end"
+          aria-label={t('open_menu')}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen(true)}
+        >
+          <MenuIcon />
+        </IconButton>
+      </div>
+
+      <Drawer anchor="right" open={menuOpen} onClose={() => setMenuOpen(false)}>
+        <div className="menu">
+          <IconButton
+            className="menu-close"
+            color="inherit"
+            aria-label={t('close_menu')}
+            onClick={() => setMenuOpen(false)}
+          >
+            <CloseIcon />
+          </IconButton>
+          <nav className="menu-nav" aria-label={t('menu')}>{links}</nav>
+        </div>
+      </Drawer>
+    </header>
+  );
 }
 
 export default Header;

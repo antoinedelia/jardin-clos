@@ -1,20 +1,26 @@
-.content {
-    margin: 50px 100px;
-    background-color: white;
-    padding: 0px 45px 45px 45px !important;
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
-@media (max-width: 960px) {
-    .content {
-        margin: 20px;
-        padding: 20px !important;
-    }
+.layout-main {
+  flex: 1;
 }
 
-.mainBody {
-    background-position: center top;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    overflow: hidden
+.booking {
+  padding-block: clamp(40px, 6vw, 64px);
+  background-color: var(--mui-palette-secondary-light);
+}
+
+.booking-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.booking-content p {
+  margin-top: 8px;
 }

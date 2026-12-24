@@ -1,11 +1,10 @@
 import './Home.css';
 import { useTranslation } from 'react-i18next';
-import MainLayout from '../MainLayout/MainLayout';
+import { Link } from 'react-router-dom';
+import Button from '@mui/material/Button';
 import Rating from '@mui/material/Rating';
-import Avatar from '@mui/material/Avatar';
-import CardHeader from '@mui/material/CardHeader';
-import Divider from '@mui/material/Divider';
 import Gallery from '../Gallery/Gallery';
+import rooms from '../rooms';
 
 import home1 from '../images/home/home-1.jpg';
 import home2 from '../images/home/home-2.jpg';
@@ -14,94 +13,90 @@ import home4 from '../images/home/home-4.jpg';
 import home5 from '../images/home/home-5.jpg';
 import home6 from '../images/home/home-6.jpg';
 
+const GOOGLE_REVIEWS_URL = 'https://www.google.com/maps/place/Le+Jardin+Clos/@43.298872,1.4654126,17z/data=!4m10!3m9!1s0x12aedce987dee14d:0x6922e0c09f55f4ac!5m2!4m1!1i2!8m2!3d43.2988747!4d1.4675896!9m1!1b1';
+
+const images = [
+  { img: home5, title: 'Extérieur devanture' },
+  { img: home1, title: 'Jardin' },
+  { img: home6, title: 'Extérieur canapé' },
+  { img: home2, title: 'Ange' },
+  { img: home3, title: 'Salon et baby-foot' },
+  { img: home4, title: 'Extérieur piscine' },
+];
+
+const reviews = [
+  { text: 'review_1', author: 'Carola G.' },
+  { text: 'review_2', author: 'Corinne F.' },
+  { text: 'review_3', author: 'Karine L.' },
+];
+
 function Home() {
   const { t } = useTranslation();
 
-  function stringToColor(string) {
-    let hash = 0;
-    let i;
-
-    /* eslint-disable no-bitwise */
-    for (i = 0; i < string.length; i += 1) {
-      hash = string.charCodeAt(i) + ((hash << 5) - hash);
-    }
-
-    let color = '#';
-
-    for (i = 0; i < 3; i += 1) {
-      const value = (hash >> (i * 8)) & 0xff;
-      color += `00${value.toString(16)}`.slice(-2);
-    }
-    /* eslint-enable no-bitwise */
-
-    return color;
-  }
-
-  function stringAvatar(name) {
-    return {
-      sx: {
-        bgcolor: stringToColor(name),
-      },
-      children: `${name.split(' ')[0][0]}${name.split(' ')[1][0]}`,
-    };
-  }
-
-  const itemDataHome = [
-    {
-      img: home1,
-      title: 'Jardin',
-    },
-    {
-      img: home2,
-      title: 'Ange',
-    },
-    {
-      img: home3,
-      title: 'Salon et baby-foot',
-    },
-    {
-      img: home4,
-      title: 'Extérieur piscine',
-    },
-    {
-      img: home5,
-      title: 'Extérieur devanture',
-    },
-    {
-      img: home6,
-      title: 'Extérieur canapé',
-    },
-  ]
-
   return (
-    <MainLayout>
-      <div className="Home">
-        <h1 className='siteTitle'>{t("jardin_clos")}</h1>
-        <h2>{t("welcome")}</h2>
-        <p className='left'>{t("description")}</p>
-        <p className='left allow-breaklines'>{t("description_2")}</p>
+    <>
+      <div className="container">
+        <section className="hero">
+          <img src={home4} alt="" fetchPriority="high" />
+          <div className="hero-content">
+            <h1>{t('jardin_clos')}</h1>
+            <p>{t('tagline')}</p>
+            <div className="hero-actions">
+              <Button variant="contained" component={Link} to="/contact">{t('book_button')}</Button>
+              <Button className="hero-secondary" component={Link} to="/rooms">{t('see_rooms')}</Button>
+            </div>
+          </div>
+        </section>
       </div>
-      <Gallery images={itemDataHome} />
-      <Divider />
-      <div>
-        <h2>{t("reviews")}</h2>
-        <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/place/Le+Jardin+Clos/@43.298872,1.4654126,17z/data=!4m10!3m9!1s0x12aedce987dee14d:0x6922e0c09f55f4ac!5m2!4m1!1i2!8m2!3d43.2988747!4d1.4675896!9m1!1b1">
-          <Rating name="read-only" value={5} readOnly />
-        </a>
-        <CardHeader
-          avatar={<Avatar alt="Carola Garnier" {...stringAvatar('Carola Garnier')} />}
-          title={'"' + t("review_1") + '"'}
-        />
-        <CardHeader
-          avatar={<Avatar alt="Corinne Fourel" {...stringAvatar('Corinne Fourel')} />}
-          title={'"' + t("review_2") + '"'}
-        />
-        <CardHeader
-          avatar={<Avatar alt="Karine Lacoste" {...stringAvatar('Karine Lacoste')} />}
-          title={'"' + t("review_3") + '"'}
-        />
-      </div>
-    </MainLayout>
+
+      <section className="section container welcome">
+        <h2>{t('welcome')}</h2>
+        <div className="prose">
+          <p>{t('description')}</p>
+          <p className="allow-breaklines">{t('description_2')}</p>
+        </div>
+      </section>
+
+      <section className="section container">
+        <h2>{t('rooms')}</h2>
+        <div className="room-cards">
+          {rooms.map((room) => (
+            <Link key={room.id} className="room-card" to={`/rooms#${room.id}`}>
+              <div className="room-card-photo">
+                <img src={room.images[0].img} alt="" loading="lazy" />
+              </div>
+              <h3>{t(room.name)}</h3>
+              <p>{room.size} · {room.price} {t('per_night')}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="section container">
+        <h2>{t('photos')}</h2>
+        <div className="home-gallery">
+          <Gallery images={images} />
+        </div>
+      </section>
+
+      <section className="section container">
+        <div className="reviews-header">
+          <h2>{t('reviews')}</h2>
+          <a target="_blank" rel="noopener noreferrer" href={GOOGLE_REVIEWS_URL}>
+            <Rating value={5} readOnly />
+            {t('google_reviews')}
+          </a>
+        </div>
+        <div className="reviews">
+          {reviews.map(({ text, author }) => (
+            <figure key={author} className="review">
+              <blockquote>{t(text)}</blockquote>
+              <figcaption>{author}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    </>
   );
 }
 

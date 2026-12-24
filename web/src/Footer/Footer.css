@@ -1,17 +1,36 @@
-.active {
-    background-color: #3A62F4;
-    color: white;
-    border-radius: 8px;
+.footer {
+  padding-block: 40px;
+  background-color: var(--mui-palette-text-primary);
+  color: #d9d2c8;
+  font-size: 0.9375rem;
 }
 
-.link {
-    padding: 10px;
-}
-.langButton {
-    float: right;
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px;
 }
 
-.Footer {
-    background-color: white;
-    padding: 1px;
+.footer-brand {
+  color: #ffffff;
+  font-family: var(--font-brand);
+  font-size: 2rem;
+  line-height: 1.4;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.footer a {
+  color: #ffffff;
+}
+
+.footer-copyright {
+  width: 100%;
+  padding-top: 20px;
+  border-top: 1px solid rgb(255 255 255 / 15%);
 }

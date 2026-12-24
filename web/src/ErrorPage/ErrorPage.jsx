@@ -1,19 +1,16 @@
-import { useRouteError } from "react-router-dom";
-import MainLayout from '../MainLayout/MainLayout';
+import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 
-export default function ErrorPage() {
-    const error = useRouteError();
-    console.error(error);
+function ErrorPage() {
+  const { t } = useTranslation();
 
-    return (
-        <MainLayout>
-            <div id="error-page">
-                <h1>Oops!</h1>
-                <p>Sorry, an unexpected error has occurred.</p>
-                <p>
-                    <i>{error?.statusText || error?.message}</i>
-                </p>
-            </div>
-        </MainLayout>
-    );
+  return (
+    <section className="section container">
+      <h1>{t('not_found')}</h1>
+      <p className="intro">{t('not_found_text')}</p>
+      <p className="intro"><Link to="/">{t('back_home')}</Link></p>
+    </section>
+  );
 }
+
+export default ErrorPage;

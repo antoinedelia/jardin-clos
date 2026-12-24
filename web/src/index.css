@@ -1,22 +1,115 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
-}
-
 @font-face {
-  font-family: "PinyonScriptRegular";   /*Can be any text*/
-  src: local("PinyonScriptRegular"),
-    url("./fonts/PinyonScript-Regular.ttf") format("truetype");
+  font-family: "PinyonScriptRegular";
+  src: url("./fonts/PinyonScript-Regular.ttf") format("truetype");
   font-display: swap;
+}
+
+:root {
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-brand: 'PinyonScriptRegular', cursive;
+  --gutter: clamp(20px, 4vw, 40px);
+  --radius: 14px;
+  --header-height: 72px;
+}
+
+body {
+  line-height: 1.7;
+}
+
+/* Bare elements go in a layer that comes before MUI's, so that they don't
+   override components such as a Button rendered as a link */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 3.75rem);
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+  }
+
+  h3 {
+    font-size: 1.75rem;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: var(--mui-palette-primary-main);
+    text-underline-offset: 3px;
+  }
+}
+
+/* Anchors must not end up under the sticky header */
+[id] {
+  scroll-margin-top: calc(var(--header-height) + 24px);
+}
+
+/* Shared utilities */
+
+.container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: clamp(40px, 7vw, 80px);
+}
+
+.section + .section {
+  position: relative;
+}
+
+/* Divider as wide as the content, without the container's padding */
+.section + .section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--gutter);
+  right: var(--gutter);
+  border-top: 1px solid var(--mui-palette-divider);
+}
+
+.page-title {
+  padding-top: clamp(40px, 7vw, 80px);
+}
+
+.page-title + .section {
+  padding-top: 40px;
+}
+
+.intro {
+  max-width: 65ch;
+  margin-top: 16px;
+  color: var(--mui-palette-text-secondary);
+  font-size: 1.125rem;
+}
+
+.prose {
+  max-width: 65ch;
+}
+
+.allow-breaklines {
+  white-space: pre-line;
 }
 
 .bold {
