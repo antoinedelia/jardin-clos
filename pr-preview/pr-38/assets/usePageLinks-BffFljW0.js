@@ -1,1 +1,0 @@
-import{O as e}from"./jsx-runtime-Bf_n5NIm.js";import{a,i,r}from"./pages-BFdZkrfF.js";function n(){let{pathname:n}=e(),t=r(n),o=i(n);return{lang:t,pageName:o,linkTo:e=>a[e][t],translationOf:e=>a[o??`home`][e]}}export{n as t};
