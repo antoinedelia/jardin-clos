@@ -31,16 +31,24 @@
   padding: clamp(24px, 5vw, 56px);
 }
 
-.hero h1 {
+.hero-name,
+.hero-tagline {
+  display: block;
+}
+
+.hero-name {
   font-family: var(--font-brand);
   font-size: clamp(2.5rem, 12vw, 6rem);
   font-weight: 400;
   line-height: 1;
 }
 
-.hero p {
+.hero-tagline {
   margin-top: 12px;
+  font-family: 'Mulish Variable', system-ui, sans-serif;
   font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.7;
 }
 
 .hero-actions {
@@ -67,45 +75,6 @@
 
 .welcome .prose p + p {
   margin-top: 1.7em;
-}
-
-.room-cards {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 32px;
-  margin-top: 32px;
-}
-
-.room-card {
-  color: inherit;
-  text-decoration: none;
-}
-
-.room-card-photo {
-  overflow: hidden;
-  margin-bottom: 16px;
-  aspect-ratio: 3 / 2;
-  border-radius: var(--radius);
-}
-
-.room-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s;
-}
-
-.room-card:hover img {
-  transform: scale(1.03);
-}
-
-.room-card:hover h3 {
-  color: var(--mui-palette-primary-main);
-}
-
-.room-card p {
-  margin-top: 4px;
-  color: var(--mui-palette-text-secondary);
 }
 
 .home-gallery {
@@ -162,15 +131,5 @@
 @media (max-width: 599px) {
   .hero::after {
     background: linear-gradient(to top, rgb(25 18 12 / 90%), rgb(25 18 12 / 55%) 50%, transparent 75%);
-  }
-
-  .room-cards {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .room-card img {
-    transition: none;
   }
 }

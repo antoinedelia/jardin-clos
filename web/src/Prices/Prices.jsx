@@ -10,7 +10,7 @@ function Prices() {
 
   return (
     <>
-      <h1 className="page-title container">{t('prices')}</h1>
+      <h1 className="page-title container">{t('heading_prices')}</h1>
       <section className="section container">
         <div className="price-cards">
           {rooms.map((room) => (
@@ -22,7 +22,7 @@ function Prices() {
                 <li>{room.size}</li>
                 {room.extraBed && <li>{t('extra_bed')} : {room.extraBed}</li>}
               </ul>
-              <Link to={`${linkTo('rooms')}#${room.id}`}>{t('see_room')}</Link>
+              <Link to={linkTo(room.id)}>{t('see_room')}</Link>
             </article>
           ))}
         </div>

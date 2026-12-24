@@ -1,0 +1,54 @@
+.room-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  margin-top: 32px;
+}
+
+.room-card {
+  color: inherit;
+  text-decoration: none;
+}
+
+.room-card-photo {
+  overflow: hidden;
+  margin-bottom: 16px;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius);
+}
+
+.room-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.room-card:hover img {
+  transform: scale(1.03);
+}
+
+.room-card:hover :is(h2, h3) {
+  color: var(--mui-palette-primary-main);
+}
+
+.room-card :is(h2, h3) {
+  font-size: 1.75rem;
+}
+
+.room-card p {
+  margin-top: 4px;
+  color: var(--mui-palette-text-secondary);
+}
+
+@media (max-width: 599px) {
+  .room-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room-card img {
+    transition: none;
+  }
+}

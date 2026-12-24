@@ -10,6 +10,8 @@ export const pages = {
   home: { file: './Home/Home.jsx', fr: '/', en: '/en/' },
   house: { file: './House/House.jsx', fr: '/maison/', en: '/en/house/' },
   rooms: { file: './Rooms/Rooms.jsx', fr: '/chambres/', en: '/en/rooms/' },
+  'room-blue': { file: './Room/Room.jsx', fr: '/chambres/heure-bleue/', en: '/en/rooms/heure-bleue/' },
+  'room-time': { file: './Room/Room.jsx', fr: '/chambres/air-du-temps/', en: '/en/rooms/air-du-temps/' },
   surroundings: { file: './Surroundings/Surroundings.jsx', fr: '/alentours/', en: '/en/surroundings/' },
   prices: { file: './Prices/Prices.jsx', fr: '/tarifs/', en: '/en/prices/' },
   contact: { file: './Contact/Contact.jsx', fr: '/contact/', en: '/en/contact/' },

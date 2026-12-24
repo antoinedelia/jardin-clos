@@ -1,12 +1,6 @@
-@font-face {
-  font-family: "PinyonScriptRegular";
-  src: url("./fonts/PinyonScript-Regular.ttf") format("truetype");
-  font-display: swap;
-}
-
 :root {
   --font-heading: 'Cormorant Garamond', Georgia, serif;
-  --font-brand: 'PinyonScriptRegular', cursive;
+  --font-brand: 'Pinyon Script', cursive;
   --gutter: clamp(20px, 4vw, 40px);
   --radius: 14px;
   --header-height: 72px;
@@ -91,6 +85,11 @@ body {
 
 .page-title {
   padding-top: clamp(40px, 7vw, 80px);
+}
+
+/* Link back to the parent page, above the title */
+.page-title a + h1 {
+  margin-top: 12px;
 }
 
 .page-title + .section {
