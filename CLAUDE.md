@@ -29,9 +29,10 @@ terraform plan    # needs TF_VAR_domain_name and TF_VAR_bucket_name
 
 ## Deployment
 
-`.github/workflows/main.yml` runs on pushes to `master` and on pull requests, and only acts on whichever of `web/**` or `terraform/**` changed.
+`.github/workflows/main.yml` runs on pushes to `main` and on pull requests, and only acts on whichever of `web/**` or `terraform/**` changed.
 
-- Production deploys (S3 sync, CloudFront invalidation, `terraform apply`) only run on a push to `master`. Pull requests only build and plan.
+- Production deploys (S3 sync, CloudFront invalidation, `terraform apply`) only run on a push to `main`. Pull requests only build and plan.
+- `main` is protected by a GitHub ruleset with no bypass: every change goes through a pull request, direct and force pushes are rejected.
 - The sync uses `--delete`, so anything in the bucket that is not in `web/dist` is removed.
 
 `.github/workflows/preview.yml` publishes pull requests that touch `web/**` to GitHub Pages at `https://antoinedelia.github.io/jardin-clos/pr-preview/pr-<number>/`, comments the link on the PR and removes the preview when it closes. Forks are skipped.

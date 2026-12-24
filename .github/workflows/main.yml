@@ -3,7 +3,7 @@ name: 'Build and Deploy'
 on:
   push:
     branches:
-    - master
+    - main
   pull_request:
 
 jobs:
@@ -74,10 +74,10 @@ jobs:
       working-directory: ./terraform
       run: terraform plan
 
-      # On push to master, build or change infrastructure according to Terraform configuration files
+      # On push to main, build or change infrastructure according to Terraform configuration files
       # Note: It is recommended to set up a required "strict" status check in your repository for "Terraform Cloud". See the documentation on "strict" required status checks for more information: https://help.github.com/en/github/administering-a-repository/types-of-required-status-checks
     - name: Terraform Apply
-      if: steps.filter.outputs.terraform == 'true' && github.ref == 'refs/heads/master' && github.event_name == 'push'
+      if: steps.filter.outputs.terraform == 'true' && github.ref == 'refs/heads/main' && github.event_name == 'push'
       working-directory: ./terraform
       run: terraform apply -auto-approve
 
@@ -98,11 +98,11 @@ jobs:
       run: npm run build --if-present
 
     - name: Deploy to AWS
-      if: steps.filter.outputs.web == 'true' && github.ref == 'refs/heads/master' && github.event_name == 'push'
+      if: steps.filter.outputs.web == 'true' && github.ref == 'refs/heads/main' && github.event_name == 'push'
       run: |
           aws s3 sync ./dist s3://${{ secrets.AWS_S3_BUCKET }} --delete
 
     - name: Invalidate cache for Cloudfront distribution
-      if: steps.filter.outputs.web == 'true' && github.ref == 'refs/heads/master' && github.event_name == 'push'
+      if: steps.filter.outputs.web == 'true' && github.ref == 'refs/heads/main' && github.event_name == 'push'
       run: |
         for id in $(aws cloudfront list-distributions --query "DistributionList.Items[*].{id:Id,origin:Origins.Items[0].Id}[?origin=='${{ secrets.AWS_S3_BUCKET }}'].id" --output text);do aws cloudfront create-invalidation --distribution-id $id --paths "/*";done;
