@@ -1,1 +1,0 @@
-var e=`/jardin-clos/pr-preview/pr-37/assets/home-4-CY-BMH9q.jpg`;export{e as t};
