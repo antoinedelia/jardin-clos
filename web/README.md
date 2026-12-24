@@ -1,6 +1,6 @@
 # Jardin Clos Web
 
-The [jardinclos.fr](https://jardinclos.fr) website, built with React, MUI and Vite.
+The [jardinclos.fr](https://jardinclos.fr) website, built with React, React Router, MUI and Vite.
 
 ```shell
 npm ci

@@ -1,20 +1,15 @@
 import './Header.css';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router';
 import Drawer from '@mui/material/Drawer';
 import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
 import MenuIcon from '@mui/icons-material/Menu';
+import usePageLinks from '../usePageLinks';
 
-const LINKS = [
-  { to: '/', label: 'home' },
-  { to: '/house', label: 'house' },
-  { to: '/rooms', label: 'rooms' },
-  { to: '/surroundings', label: 'surroundings' },
-  { to: '/prices', label: 'prices' },
-  { to: '/contact', label: 'contact' },
-];
+// Page names, also used as translation keys
+const LINKS = ['home', 'house', 'rooms', 'surroundings', 'prices', 'contact'];
 
 const LANGUAGES = [
   { code: 'fr', label: 'Français' },
@@ -22,34 +17,35 @@ const LANGUAGES = [
 ];
 
 function Header() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
+  const { lang, linkTo, translationOf } = usePageLinks();
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const links = LINKS.map(({ to, label }) => (
-    <NavLink key={to} className="nav-link" to={to} onClick={() => setMenuOpen(false)}>
-      {t(label)}
+  const links = LINKS.map((name) => (
+    <NavLink key={name} className="nav-link" to={linkTo(name)} end onClick={() => setMenuOpen(false)}>
+      {t(name)}
     </NavLink>
   ));
 
   return (
     <header className="header">
       <div className="container header-content">
-        <Link className="header-brand" to="/">{t('jardin_clos')}</Link>
+        <Link className="header-brand" to={linkTo('home')}>{t('jardin_clos')}</Link>
 
         <nav className="header-nav" aria-label={t('menu')}>{links}</nav>
 
         <div className="header-languages">
           {LANGUAGES.map(({ code, label }) => (
-            <button
+            <Link
               key={code}
-              type="button"
+              to={translationOf(code)}
               lang={code}
+              hrefLang={code}
               aria-label={label}
-              aria-pressed={i18n.language === code}
-              onClick={() => i18n.changeLanguage(code)}
+              aria-current={lang === code ? 'true' : undefined}
             >
               {code.toUpperCase()}
-            </button>
+            </Link>
           ))}
         </div>
 

@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Showcase website for the *Jardin Clos* guest house (https://jardinclos.fr): a static React SPA in `web/`, hosted on AWS (S3 + CloudFront) through the Terraform in `terraform/`. There is no backend.
+Showcase website for the *Jardin Clos* guest house (https://jardinclos.fr): a pre-rendered React site in `web/`, hosted on AWS (S3 + CloudFront) through the Terraform in `terraform/`. There is no backend.
 
 ## Commands
 
@@ -36,26 +36,30 @@ terraform plan    # needs TF_VAR_domain_name and TF_VAR_bucket_name
 
 `.github/workflows/preview.yml` publishes pull requests that touch `web/**` to GitHub Pages at `https://antoinedelia.github.io/jardin-clos/pr-preview/pr-<number>/`, and comments the link on the PR. Forks are skipped. `preview-cleanup.yml` removes the previews of closed PRs after each push to `main`, once a day, and on demand from the Actions tab.
 
-- Previews are served from a subfolder: the workflow passes `--base` to Vite, and the router reads it through `import.meta.env.BASE_URL`. Don't hardcode root-absolute URLs (`/something`) in JSX outside of router links.
+- Previews are served from a subfolder: the workflow sets `BASE_PATH`, which `web/basePath.js` gives to Vite and the router. Don't hardcode root-absolute URLs (`/something`) in JSX outside of router links.
 - Previews live on the `gh-pages` branch. Its root `404.html` makes deep links work and exists only on that branch, so don't delete or force-push over it.
 
 ## Architecture
 
-**Pages and routing.** Routes are declared in `web/src/index.jsx`, as children of a layout route: `MainLayout` renders the header, the page (`<Outlet />`), the "contact us to book" band (hidden on `/contact`) and the footer, and handles scrolling to the top or to a `#hash`. Each page is a component in its own `src/<Name>/` folder. Adding a page means adding the route and an entry in `LINKS` in `Header.jsx`, which feeds both the desktop and mobile menus.
+**Pages and routing.** The site uses React Router's framework mode without a server (`ssr: false`): `npm run build` renders every page to its own HTML file. `web/src/pages.js` lists the pages and their address in each language; the routes, menus, language links, canonical URLs and sitemap come from it. `root.jsx` is the HTML document and `MainLayout` renders the header, the page, the "contact us to book" band (hidden on the contact page) and the footer. Adding a page means adding it to `pages.js`, its name to `LINKS` in `Header.jsx`, and its `meta_<name>_title` and `meta_<name>_description` in both languages.
+- Addresses end with a slash, because each page is a folder with an `index.html`. Link to pages with `linkTo('rooms')` from `usePageLinks`, which keeps the current language.
+- Components also run at build time: don't use `window` or `document` outside of effects and event handlers.
+- `scripts/finishBuild.js` runs after the build. It moves the site to the root of `dist/`, and writes the sitemap, `404.html` and the redirect pages for the old addresses (`legacyPaths`).
+- Head tags and structured data are in `src/pageMeta.js`. Previews are `noindex`.
 
-**Client-side routing in production** relies on CloudFront: `terraform/cloudfront.tf` rewrites 404s from the S3 website endpoint to `/index.html` with a 200.
+**Unknown URLs in production**: `terraform/cloudfront.tf` still rewrites 404s from the S3 website endpoint to `/index.html` with a 200.
 
-**Translations.** All French and English text lives inline in `web/src/i18n.js`; keep both languages in sync. French is the default, and the language choice is not persisted across reloads.
+**Translations.** All French and English text lives inline in `web/src/i18n.js`; keep both languages in sync. The language comes from the address: French at `/`, English under `/en/`.
 - `\n\n` in a string only renders as paragraphs if the element has the `allow-breaklines` class.
 - Strings used with `<Trans>` (see `Prices.jsx`) contain indexed tags such as `<1>…</1>`, which refer to the position of the child node in the JSX. Changing the JSX structure means updating the indexes in both languages.
 - Gallery image titles are hardcoded in French rather than translated.
 
-**Rooms.** `src/rooms.js` holds the prices, sizes, key facts and photos used by Home, Rooms and Prices. A room's `id` is also its anchor: `/rooms#room-blue` and `/rooms#room-time`. Phone, email and address are in `src/contactDetails.js`.
+**Rooms.** `src/rooms.js` holds the prices, sizes, key facts and photos used by Home, Rooms and Prices. A room's `id` is also its anchor: `/chambres/#room-blue` and `/chambres/#room-time`. Phone, email and address are in `src/contactDetails.js`.
 
 **Gallery.** `Gallery` takes `images` as `[{ img, title }]`. Its grid shows one large photo, two beside it and the rest in one row, so it needs 6 or 7 images (the size of that last row must divide 12). `PhotoSection` combines a title, a gallery and a text; House and Rooms are built from it.
 
 **Styling.** MUI components plus one plain CSS file per component. Colours are defined once in `src/theme.js` and used in CSS as `var(--mui-palette-*)`; fonts, spacing variables and shared classes (`container`, `section`, `page-title`, `prose`, `allow-breaklines`) are in `src/index.css`.
 - The CSS is global, not scoped.
-- MUI's styles are in a CSS layer, so any rule in the CSS files overrides them. Rules on bare elements (`a`, `h1`…) belong in `@layer base`, otherwise they would also restyle MUI components.
+- MUI's styles are in a CSS layer (see `src/emotionCache.js`), so any rule in the CSS files overrides them. Rules on bare elements (`a`, `h1`…) belong in `@layer base`, otherwise they would also restyle MUI components.
 
 **AWS regions.** Everything is in `eu-west-1` except the ACM certificate, which uses the `aws.us_east_1` provider alias because CloudFront requires it.

@@ -1,4 +1,4 @@
-import i18n from "i18next";
+import { createInstance } from "i18next";
 import { initReactI18next } from "react-i18next";
 
 // the translations
@@ -73,6 +73,20 @@ const resources = {
             "not_found": "Page not found",
             "not_found_text": "This page does not exist or has moved.",
             "back_home": "Back to the home page",
+            "meta_home_title": "Guest house with pool near Toulouse | Le Jardin Clos, Caujac",
+            "meta_home_description": "Le Jardin Clos is a quiet guest house in Caujac, 40 minutes south of Toulouse: two bedrooms with private bathroom, salt water pool, garden, breakfast included.",
+            "meta_house_title": "The house, garden and pool | Le Jardin Clos, Caujac",
+            "meta_house_description": "A 35 m² lounge, a shared kitchen with open fireplace, a 1,500 m² walled garden and a salt water pool open from mid-May to September, south of Toulouse.",
+            "meta_rooms_title": "Two bedrooms with private bathroom | Le Jardin Clos, Caujac",
+            "meta_rooms_description": "L'Heure Bleue (25 m²) and L'Air du Temps (22 m²): two bedrooms with 160 cm bed and private bathroom, €100 per night with breakfast, near Auterive.",
+            "meta_surroundings_title": "Places to visit: Toulouse, Carcassonne | Le Jardin Clos",
+            "meta_surroundings_description": "What to see around our guest house in Caujac: Toulouse 40 minutes away, Carcassonne 1 hour away, and the Canal du Midi.",
+            "meta_prices_title": "Prices and booking conditions | Le Jardin Clos, Caujac",
+            "meta_prices_description": "Rooms at €100 per night, breakfast included. Check-in and check-out times, payment and booking conditions at Le Jardin Clos, near Toulouse.",
+            "meta_contact_title": "Contact and directions | Le Jardin Clos, Caujac (31190)",
+            "meta_contact_description": "Book a room at Le Jardin Clos by phone or email. Address, map and GPS coordinates of our guest house in Caujac, near Auterive, south of Toulouse.",
+            "amenity_pool": "Outdoor salt water swimming pool",
+            "amenity_garden": "Garden",
         }
     },
     fr: {
@@ -143,26 +157,43 @@ const resources = {
             "not_found": "Page introuvable",
             "not_found_text": "Cette page n'existe pas ou a été déplacée.",
             "back_home": "Retour à l'accueil",
+            "meta_home_title": "Chambre d'hôtes avec piscine près de Toulouse | Le Jardin Clos, Caujac",
+            "meta_home_description": "Le Jardin Clos, maison d'hôtes au calme à Caujac, à 40 minutes au sud de Toulouse : deux chambres avec salle de bain privative, piscine au sel, jardin, petit déjeuner compris.",
+            "meta_house_title": "La maison, le jardin et la piscine | Le Jardin Clos, Caujac",
+            "meta_house_description": "Salon de 35 m², cuisine commune avec cheminée, jardin clos et arboré de 1500 m² et piscine au sel ouverte de mi-mai à septembre, au sud de Toulouse.",
+            "meta_rooms_title": "Deux chambres d'hôtes près d'Auterive | Le Jardin Clos, Caujac",
+            "meta_rooms_description": "L'Heure Bleue (25 m²) et L'Air du Temps (22 m²) : deux chambres d'hôtes avec lit en 160 cm et salle de bain privative, 100 € la nuit, petit déjeuner compris.",
+            "meta_surroundings_title": "Que visiter près de Caujac : Toulouse, Carcassonne | Le Jardin Clos",
+            "meta_surroundings_description": "Que voir autour de notre maison d'hôtes à Caujac : Toulouse à 40 minutes, Carcassonne à 1 heure et le canal du Midi.",
+            "meta_prices_title": "Tarifs et conditions de réservation | Le Jardin Clos, Caujac",
+            "meta_prices_description": "Chambres à 100 € la nuit, petit déjeuner compris. Horaires d'arrivée et de départ, paiement et conditions de réservation au Jardin Clos, près de Toulouse.",
+            "meta_contact_title": "Contact et accès | Le Jardin Clos, chambre d'hôtes à Caujac (31190)",
+            "meta_contact_description": "Réservez votre chambre au Jardin Clos par téléphone ou par email. Adresse, plan et coordonnées GPS de notre maison d'hôtes à Caujac, près d'Auterive.",
+            "amenity_pool": "Piscine extérieure au sel",
+            "amenity_garden": "Jardin",
         }
     }
 };
 
-i18n
-    .use(initReactI18next) // passes i18n down to react-i18next
-    .init({
-        resources,
-        lng: "fr", // language to use, more information here: https://www.i18next.com/overview/configuration-options#languages-namespaces-resources
-        // you can use the i18n.changeLanguage function to change the language manually: https://www.i18next.com/overview/api#changelanguage
-        // if you're using a language detector, do not define the lng option
+// One instance per language, because the language comes from the page's address
+function createTranslations(lng) {
+    const i18n = createInstance();
+    i18n
+        .use(initReactI18next)
+        .init({
+            resources,
+            lng,
+            initAsync: false, // ready right away, the texts are all in this file
+            interpolation: {
+                escapeValue: false // react already safes from xss
+            }
+        });
+    return i18n;
+}
 
-        interpolation: {
-            escapeValue: false // react already safes from xss
-        }
-    });
+const translations = {
+    fr: createTranslations("fr"),
+    en: createTranslations("en"),
+};
 
-// Screen readers and browser translation rely on the lang attribute
-i18n.on("languageChanged", (lng) => {
-    document.documentElement.lang = lng;
-});
-
-export default i18n;
+export default translations;

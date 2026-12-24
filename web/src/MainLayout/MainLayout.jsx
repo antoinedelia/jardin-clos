@@ -1,14 +1,14 @@
 import './MainLayout.css';
-import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router-dom';
+import { Link, Outlet } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import Button from '@mui/material/Button';
 import Header from '../Header/Header';
 import Footer from '../Footer/Footer';
+import usePageLinks from '../usePageLinks';
 
 function MainLayout() {
   const { t } = useTranslation();
-  const { pathname } = useLocation();
-  const isContactPage = pathname.replace(/\/$/, '') === '/contact';
+  const { linkTo, pageName } = usePageLinks();
 
   return (
     <div className="layout">
@@ -16,21 +16,20 @@ function MainLayout() {
       <main className="layout-main">
         <Outlet />
       </main>
-      {!isContactPage && (
+      {pageName !== 'contact' && (
         <aside className="booking">
           <div className="container booking-content">
             <div>
               <h2>{t('book_title')}</h2>
               <p>{t('book_text')}</p>
             </div>
-            <Button variant="contained" size="large" component={Link} to="/contact">
+            <Button variant="contained" size="large" component={Link} to={linkTo('contact')}>
               {t('book_button')}
             </Button>
           </div>
         </aside>
       )}
       <Footer />
-      <ScrollRestoration />
     </div>
   );
 }

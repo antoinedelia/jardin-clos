@@ -1,10 +1,12 @@
 import './Prices.css';
 import { Trans, useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import rooms from '../rooms';
+import usePageLinks from '../usePageLinks';
 
 function Prices() {
   const { t } = useTranslation();
+  const { linkTo } = usePageLinks();
 
   return (
     <>
@@ -20,7 +22,7 @@ function Prices() {
                 <li>{room.size}</li>
                 {room.extraBed && <li>{t('extra_bed')} : {room.extraBed}</li>}
               </ul>
-              <Link to={`/rooms#${room.id}`}>{t('see_room')}</Link>
+              <Link to={`${linkTo('rooms')}#${room.id}`}>{t('see_room')}</Link>
             </article>
           ))}
         </div>
