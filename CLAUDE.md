@@ -44,10 +44,10 @@ terraform plan    # needs TF_VAR_domain_name and TF_VAR_bucket_name
 **Pages and routing.** The site uses React Router's framework mode without a server (`ssr: false`): `npm run build` renders every page to its own HTML file. `web/src/pages.js` lists the pages and their address in each language; the routes, menus, language links, canonical URLs and sitemap come from it. `root.jsx` is the HTML document and `MainLayout` renders the header, the page, the "contact us to book" band (hidden on the contact page) and the footer. Adding a page means adding it to `pages.js`, its name to `LINKS` in `Header.jsx`, and its `meta_<name>_title` and `meta_<name>_description` in both languages.
 - Addresses end with a slash, because each page is a folder with an `index.html`. Link to pages with `linkTo('rooms')` from `usePageLinks`, which keeps the current language.
 - Components also run at build time: don't use `window` or `document` outside of effects and event handlers.
-- `scripts/finishBuild.js` runs after the build. It moves the site to the root of `dist/`, and writes the sitemap, `404.html` and the redirect pages for the old addresses (`legacyPaths`).
+- `scripts/finishBuild.js` runs after the build. It moves the site to the root of `dist/`, and writes the sitemap and `404.html`.
 - Head tags and structured data are in `src/pageMeta.js`. Previews are `noindex`.
 
-**Unknown URLs in production**: `terraform/cloudfront.tf` still rewrites 404s from the S3 website endpoint to `/index.html` with a 200.
+**Redirects and 404s in production** are in `terraform/`: `redirects.js` is a CloudFront Function that sends `www`, old addresses and missing trailing slashes to the official address with a 301, and `cloudfront.tf` answers unknown URLs with `/404.html` and a 404. When a page's address changes, add the old one to `redirects.js`. Previews don't have these redirects.
 
 **Translations.** All French and English text lives inline in `web/src/i18n.js`; keep both languages in sync. The language comes from the address: French at `/`, English under `/en/`.
 - `\n\n` in a string only renders as paragraphs if the element has the `allow-breaklines` class.
