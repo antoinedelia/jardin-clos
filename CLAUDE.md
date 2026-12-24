@@ -34,7 +34,7 @@ terraform plan    # needs TF_VAR_domain_name and TF_VAR_bucket_name
 - Files in `assets/` are cached for a year because Vite puts a content hash in their names; everything else is `no-cache`. Anything in the bucket that is not in `web/dist` is deleted.
 - The Terraform version is pinned in both workflows; keep them in sync.
 
-`.github/workflows/preview.yml` publishes pull requests that touch `web/**` to GitHub Pages at `https://antoinedelia.github.io/jardin-clos/pr-preview/pr-<number>/`, and comments the link on the PR. Forks are skipped. `preview-cleanup.yml` removes the preview when the PR closes; it uses `pull_request_target`, so it must never check out or run code from the PR.
+`.github/workflows/preview.yml` publishes pull requests that touch `web/**` to GitHub Pages at `https://antoinedelia.github.io/jardin-clos/pr-preview/pr-<number>/`, and comments the link on the PR. Forks are skipped. `preview-cleanup.yml` removes the previews of closed PRs after each push to `main`, once a day, and on demand from the Actions tab.
 
 - Previews are served from a subfolder: the workflow passes `--base` to Vite, and the router reads it through `import.meta.env.BASE_URL`. Don't hardcode root-absolute URLs (`/something`) in JSX outside of router links.
 - Previews live on the `gh-pages` branch. Its root `404.html` makes deep links work and exists only on that branch, so don't delete or force-push over it.
