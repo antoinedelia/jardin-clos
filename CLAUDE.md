@@ -55,6 +55,6 @@ terraform plan    # needs TF_VAR_domain_name and TF_VAR_bucket_name
 
 **Room anchors.** `Prices.jsx` links to `/rooms#room-blue` and `/rooms#room-time`, which are element ids in `Rooms.jsx`.
 
-**Styling.** MUI v5 components plus one plain CSS file per component. The CSS is global, not scoped: shared utility classes such as `left`, `allow-breaklines` and `w100` (`Home.css`) or `center` (`Rooms.css`) are used by other components.
+**Styling.** MUI components plus one plain CSS file per component. The CSS is global, not scoped: shared utility classes such as `left`, `allow-breaklines` and `w100` (`Home.css`) or `center` (`Rooms.css`) are used by other components.
 
 **AWS regions.** Everything is in `eu-west-1` except the ACM certificate, which uses the `aws.us_east_1` provider alias because CloudFront requires it.
