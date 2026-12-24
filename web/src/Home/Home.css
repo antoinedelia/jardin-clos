@@ -1,98 +1,176 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.hero {
+  position: relative;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  align-items: flex-end;
+  overflow: hidden;
+  min-height: clamp(460px, 70vh, 640px);
+  margin-top: 24px;
+  border-radius: calc(var(--radius) * 1.5);
+  color: #ffffff;
 }
 
-.App-link {
-  color: #61dafb;
+.hero > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Keeps the text readable on the photo */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top right, rgb(25 18 12 / 90%), rgb(25 18 12 / 55%) 40%, transparent 70%);
 }
 
-body {
-  font-family: Arial, sans-serif;
-  margin: 0;
-  padding: 0;
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding: clamp(24px, 5vw, 56px);
 }
 
-nav a {
-  color: #000;
-  text-decoration: none;
-  margin-right: 20px;
+.hero h1 {
+  font-family: var(--font-brand);
+  font-size: clamp(2.5rem, 12vw, 6rem);
+  font-weight: 400;
+  line-height: 1;
 }
 
-h1 {
-  text-align: center;
-  margin-top: 50px;
+.hero p {
+  margin-top: 12px;
+  font-size: 1.25rem;
 }
 
-p {
-  text-align: center;
-  margin-top: 20px;
-}
-
-.card {
+.hero-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  margin-top: 50px;
+  gap: 12px;
+  margin-top: 28px;
 }
 
-.card img {
-  width: 300px;
-  height: 200px;
-  margin-right: 20px;
+.hero-secondary {
+  border: 1px solid rgb(255 255 255 / 70%);
+  color: #ffffff;
 }
 
-.siteTitle {
-  font-family: 'PinyonScriptRegular', cursive;
-  font-size: 50px;
-  font-weight: 400;
+.hero-secondary:hover {
+  background-color: rgb(255 255 255 / 15%);
 }
 
-.left {
-  text-align: left;
+.welcome {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 24px 64px;
 }
 
-.allow-breaklines {
-  white-space: pre-line;
+.welcome .prose p + p {
+  margin-top: 1.7em;
 }
 
-.w100 {
+.room-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  margin-top: 32px;
+}
+
+.room-card {
+  color: inherit;
+  text-decoration: none;
+}
+
+.room-card-photo {
+  overflow: hidden;
+  margin-bottom: 16px;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius);
+}
+
+.room-card img {
   width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
 }
 
-figcaption {
-  text-align: center;
-  color: #4c4c4c;
-  margin: 15px 0;
+.room-card:hover img {
+  transform: scale(1.03);
+}
+
+.room-card:hover h3 {
+  color: var(--mui-palette-primary-main);
+}
+
+.room-card p {
+  margin-top: 4px;
+  color: var(--mui-palette-text-secondary);
+}
+
+.home-gallery {
+  margin-top: 32px;
+}
+
+.reviews-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.reviews-header a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.reviews {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 32px;
+}
+
+.review {
+  margin: 0;
+  padding-left: 20px;
+  border-left: 2px solid var(--mui-palette-primary-main);
+}
+
+.review blockquote {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.review figcaption {
+  margin-top: 12px;
+  color: var(--mui-palette-text-secondary);
+}
+
+@media (max-width: 899px) {
+  .welcome,
+  .reviews {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 599px) {
+  .hero::after {
+    background: linear-gradient(to top, rgb(25 18 12 / 90%), rgb(25 18 12 / 55%) 50%, transparent 75%);
+  }
+
+  .room-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room-card img {
+    transition: none;
+  }
 }

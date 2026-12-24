@@ -22,13 +22,9 @@ const resources = {
             "contact": "Contact",
             "room-blue": "Room l'Heure Bleue",
             "room-time": "Room l'Air du Temps",
-            "room": "Room",
-            "price_night": "Price for a night",
             "extra_bed": "Extra bed",
             "heure_bleue": "L'Heure Bleue",
             "air_temps": "L'Air du Temps",
-            "not_available": "Not available",
-            "includes_breakfast": "Prices include breakfast.",
             "Contact Us": "Contact Us",
             "Email": "Email:",
             "Phone": "Phone:",
@@ -57,6 +53,26 @@ const resources = {
             "lounge_description": "A large 35m lounge is accessible to everyone. You can relax on a large sofa with chaise longue, watching TV on a 140cm screen with Canal+, listen to music, or play on a Bonzini babyfoot.\n\nCement floor tiles and white painted wooden ceiling complete the feeling of comfort.\n\nBesides, one will find a common kitchen of 35m² where breakfast will be served. Spacious and bright, it has a large open fireplace, craft furniture diverted and a cement floor tiles.",
             "garden": "Garden",
             "garden_description": "Closed garden of 1500m² with many trees. There are many plantations: a century-old cedar, cypresses, fig trees, palm trees, roses…\n\nThere is also a salt water swimming pool 10 meters by 3 meters with a depth of 1.50m with concrete steps.\n\nIt is secured by an alarm which answers safety standards. Water control regularly checked by us.\n\nWooden sunloungers with mattresses are available.\n\nThe pool is open from mid-May to September, weather permitting.\n\nYou will also find a 60m² barn with a table which can be used to serve breakfast, sofas and a tennis table.\n\nDo not forget your swimsuits. The towels are provided.",
+            "tagline": "Guest house in Caujac, near Toulouse",
+            "see_rooms": "See the rooms",
+            "see_room": "See the room",
+            "photos": "The house in pictures",
+            "google_reviews": "See the reviews on Google",
+            "per_night": "/ night",
+            "breakfast_included": "Breakfast included",
+            "fact_bed": "160 cm bed",
+            "fact_shower": "Private bathroom with walk-in shower",
+            "fact_bathtub": "Private bathroom with vintage bathtub",
+            "fact_extra_room": "Extra room with two 90 cm beds",
+            "book_title": "Planning a stay?",
+            "book_text": "Write to us or call us, we will be happy to answer you.",
+            "book_button": "Contact us to book",
+            "menu": "Menu",
+            "open_menu": "Open the menu",
+            "close_menu": "Close the menu",
+            "not_found": "Page not found",
+            "not_found_text": "This page does not exist or has moved.",
+            "back_home": "Back to the home page",
         }
     },
     fr: {
@@ -76,13 +92,9 @@ const resources = {
             "contact": "Contact",
             "room-blue": "Chambre l'Heure Bleue",
             "room-time": "Chambre l'Air du Temps",
-            "room": "Chambre",
-            "price_night": "Prix par nuit",
             "extra_bed": "Lit supplémentaire",
             "heure_bleue": "L'Heure Bleue",
             "air_temps": "L'Air du Temps",
-            "not_available": "Non disponible",
-            "includes_breakfast": "Tarifs des chambres avec petit déjeuner compris.",
             "Contact Us": "Nous contacter",
             "Email": "Email :",
             "Phone": "Mobile :",
@@ -111,6 +123,26 @@ const resources = {
             "lounge_description": "Un grand salon de 35m² est accessible à tous. On peut se détendre sur un grand canapé avec méridienne, regarder la TV sur un écran de 140cm avec Canal+, écouter de la musique, ou faire des parties sur un baby-foot Bonzini.\n\nSol en carreaux de ciment et plafond en bois peint en blanc complètent la sensation de confort.\n\nA côté, on trouvera une cuisine commune de 35m² où seront servis les petits-déjeuners. Spacieuse et lumineuse, elle possède une vaste cheminée ouverte, des meubles de métier détournés et un sol en carreaux de ciment.",
             "garden": "Jardin",
             "garden_description": "Jardin de 1500m² clos et arboré. On y trouve diverses plantations : un cèdre centenaire, des cyprès, des figuiers, des palmiers, des rosiers…\n\nOn y trouve également une piscine au sel de 10 mètres par 3 mètres de style vieux bassin en béton projeté gris souris d'une profondeur d'1m50 avec marches en béton.\n\nElle est sécurisée par une alarme répondant aux normes de sécurité. Le contrôle de l'eau est effectué régulièrement par nos soins.\n\nDes bains de soleil en bois avec matelas sont à disposition.\n\nLa piscine est ouverte de mi-mai à septembre selon la météo.\n\nOn trouvera également une grange de 60m² comprenant une table où pourront être servis les petits déjeuners, des canapés et une table de ping-pong.\n\nN'oubliez pas vos maillots. Les serviettes de bain sont fournies.",
+            "tagline": "Chambre d'hôtes à Caujac, près de Toulouse",
+            "see_rooms": "Voir les chambres",
+            "see_room": "Voir la chambre",
+            "photos": "La maison en images",
+            "google_reviews": "Voir les avis sur Google",
+            "per_night": "/ nuit",
+            "breakfast_included": "Petit déjeuner compris",
+            "fact_bed": "Lit en 160 cm",
+            "fact_shower": "Salle d'eau privative avec douche à l'italienne",
+            "fact_bathtub": "Salle de bain privative avec baignoire ancienne",
+            "fact_extra_room": "Petite chambre supplémentaire avec deux lits en 90 cm",
+            "book_title": "Envie de séjourner chez nous ?",
+            "book_text": "Écrivez-nous ou appelez-nous, nous vous répondrons avec plaisir.",
+            "book_button": "Nous contacter pour réserver",
+            "menu": "Menu",
+            "open_menu": "Ouvrir le menu",
+            "close_menu": "Fermer le menu",
+            "not_found": "Page introuvable",
+            "not_found_text": "Cette page n'existe pas ou a été déplacée.",
+            "back_home": "Retour à l'accueil",
         }
     }
 };
@@ -127,5 +159,10 @@ i18n
             escapeValue: false // react already safes from xss
         }
     });
+
+// Screen readers and browser translation rely on the lang attribute
+i18n.on("languageChanged", (lng) => {
+    document.documentElement.lang = lng;
+});
 
 export default i18n;

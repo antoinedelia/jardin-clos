@@ -1,37 +1,50 @@
-import React from 'react';
 import './Surroundings.css';
-import MainLayout from '../MainLayout/MainLayout';
 import { useTranslation } from 'react-i18next';
 
+const places = [
+  {
+    title: 'toulouse',
+    text: 'surroundings_toulouse',
+    img: 'https://upload.wikimedia.org/wikipedia/commons/4/4e/Toulouse_Capitole_Night_Wikimedia_Commons.jpg',
+    caption: 'Place du Capitole - Toulouse',
+  },
+  {
+    title: 'canal',
+    text: 'surroundings_canal',
+    img: 'https://frankrijkpuur.nl/wp-content/uploads/2015/06/parcourir-le-canal-du-midi.jpg',
+    caption: 'Canal du midi',
+  },
+  {
+    title: 'carcassonne',
+    text: 'surroundings_carcassonne',
+    img: 'https://3.bp.blogspot.com/-xlU_Y7Ydb4g/V4ZeWJADagI/AAAAAAAABI0/D8YOrHuS-uA6_4fES2R2LzVuG1dWbQKpwCLcB/s1600/carcassonne-franc%25CC%25A7a.jpg',
+    caption: 'Cité de Carcassonne',
+  },
+];
+
 function Surroundings() {
-    const { t } = useTranslation();
+  const { t } = useTranslation();
 
-    return (
-        <MainLayout>
-            <h1>{t("surroundings")}</h1>
-            <p className="left">{t("surroundings_intro")}</p>
-            <h2>{t("toulouse")}</h2>
-            <p className='left allow-breaklines'>{t("surroundings_toulouse")}</p>
-            <figure>
-                <img className='w100' src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Toulouse_Capitole_Night_Wikimedia_Commons.jpg" alt="Toulouse" />
-                <figcaption>Place du Capitole - Toulouse</figcaption>
-            </figure>
-
-            <h2>{t("canal")}</h2>
-            <p className='left allow-breaklines'>{t("surroundings_canal")}</p>
-            <figure>
-                <img className='w100' src="https://frankrijkpuur.nl/wp-content/uploads/2015/06/parcourir-le-canal-du-midi.jpg" alt="Le canal du midi" />
-                <figcaption>Canal du midi</figcaption>
-            </figure>
-
-            <h2>{t("carcassonne")}</h2>
-            <p className='left allow-breaklines'>{t("surroundings_carcassonne")}</p>
-            <figure>
-                <img className='w100' src="https://3.bp.blogspot.com/-xlU_Y7Ydb4g/V4ZeWJADagI/AAAAAAAABI0/D8YOrHuS-uA6_4fES2R2LzVuG1dWbQKpwCLcB/s1600/carcassonne-franc%25CC%25A7a.jpg" alt="Carcassonne" />
-                <figcaption>Cité de Carcassonne</figcaption>
-            </figure>
-        </MainLayout >
-    );
+  return (
+    <>
+      <div className="page-title container">
+        <h1>{t('surroundings')}</h1>
+        <p className="intro">{t('surroundings_intro')}</p>
+      </div>
+      {places.map(({ title, text, img, caption }) => (
+        <section key={title} className="section container place">
+          <figure>
+            <img src={img} alt={caption} loading="lazy" />
+            <figcaption>{caption}</figcaption>
+          </figure>
+          <div>
+            <h2>{t(title)}</h2>
+            <p className="allow-breaklines">{t(text)}</p>
+          </div>
+        </section>
+      ))}
+    </>
+  );
 }
 
 export default Surroundings;

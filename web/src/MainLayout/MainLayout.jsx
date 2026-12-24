@@ -1,30 +1,38 @@
 import './MainLayout.css';
+import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import Button from '@mui/material/Button';
 import Header from '../Header/Header';
 import Footer from '../Footer/Footer';
-import { Component } from 'react';
-import Box from '@mui/material/Box';
-import Grid from '@mui/material/Grid';
-import backgroundImage from '../images/bg.jpg';
 
+function MainLayout() {
+  const { t } = useTranslation();
+  const { pathname } = useLocation();
+  const isContactPage = pathname.replace(/\/$/, '') === '/contact';
 
-class MainLayout extends Component {
-    render() {
-        return (
-            <Box className="mainBody" style={{ backgroundImage: `url(${backgroundImage})` }} sx={{ flexGrow: 1 }}>
-                <Grid container spacing={1}>
-                    <Grid size={12}>
-                        <Header />
-                    </Grid>
-                    <Grid className="content" size={12}>
-                        {this.props.children}
-                    </Grid>
-                    <Grid size={12}>
-                        <Footer />
-                    </Grid>
-                </Grid>
-            </Box>
-        );
-    }
+  return (
+    <div className="layout">
+      <Header />
+      <main className="layout-main">
+        <Outlet />
+      </main>
+      {!isContactPage && (
+        <aside className="booking">
+          <div className="container booking-content">
+            <div>
+              <h2>{t('book_title')}</h2>
+              <p>{t('book_text')}</p>
+            </div>
+            <Button variant="contained" size="large" component={Link} to="/contact">
+              {t('book_button')}
+            </Button>
+          </div>
+        </aside>
+      )}
+      <Footer />
+      <ScrollRestoration />
+    </div>
+  );
 }
 
 export default MainLayout;

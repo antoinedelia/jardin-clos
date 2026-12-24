@@ -1,13 +1,41 @@
-.mail, .mail:hover {
-    color: #618eba;
-    text-decoration: underline;
+.contact {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 40px 64px;
 }
 
-.mail {
-    text-decoration: none;
+.contact-details {
+  margin: 0;
 }
 
-#openstreetmap {
-    border: 1px solid black;
-    width: inherit;
+.contact-details dt {
+  color: var(--mui-palette-text-secondary);
+  font-size: 0.9375rem;
+}
+
+.contact-details dd {
+  margin: 0 0 24px;
+  font-size: 1.125rem;
+  overflow-wrap: anywhere;
+}
+
+.contact-details a {
+  font-weight: 600;
+}
+
+.contact-map {
+  width: 100%;
+  height: 460px;
+  border: 0;
+  border-radius: var(--radius);
+}
+
+@media (max-width: 899px) {
+  .contact {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-map {
+    height: 340px;
+  }
 }

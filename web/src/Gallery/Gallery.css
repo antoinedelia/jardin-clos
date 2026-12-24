@@ -1,3 +1,68 @@
-.imageGallery {
-    cursor: pointer;
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 12px;
+}
+
+.gallery-item {
+  /* 12 columns shared between the photos of the last row */
+  grid-column: span var(--last-row-span);
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background-color: var(--mui-palette-divider);
+  cursor: zoom-in;
+}
+
+.gallery-item:nth-child(1) {
+  grid-column: span 8;
+  grid-row: span 2;
+  aspect-ratio: auto;
+}
+
+.gallery-item:nth-child(2),
+.gallery-item:nth-child(3) {
+  grid-column: span 4;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.03);
+}
+
+.gallery-item:focus-visible {
+  outline: 3px solid var(--mui-palette-primary-main);
+  outline-offset: 2px;
+}
+
+@media (max-width: 599px) {
+  .gallery {
+    gap: 8px;
+  }
+
+  .gallery-item:nth-child(n) {
+    grid-column: span 6;
+  }
+
+  /* The large photo, and the last one when it would be alone on its row */
+  .gallery-item:nth-child(1),
+  .gallery-item:last-child:nth-child(even) {
+    grid-column: span 12;
+    grid-row: auto;
+    aspect-ratio: 3 / 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-item img {
+    transition: none;
+  }
 }

@@ -1,0 +1,40 @@
+.place {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: start;
+  gap: 24px 64px;
+}
+
+.place figure {
+  margin: 0;
+}
+
+.place img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius);
+  background-color: var(--mui-palette-divider);
+  object-fit: cover;
+}
+
+.place figcaption {
+  margin-top: 8px;
+  color: var(--mui-palette-text-secondary);
+  font-size: 0.875rem;
+}
+
+.place h2 {
+  margin-bottom: 16px;
+}
+
+@media (min-width: 900px) {
+  .place:nth-of-type(even) figure {
+    order: 1;
+  }
+}
+
+@media (max-width: 899px) {
+  .place {
+    grid-template-columns: 1fr;
+  }
+}
