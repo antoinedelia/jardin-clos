@@ -15,9 +15,7 @@ npm run build     # outputs to web/dist
 npm run preview   # serves the production build
 ```
 
-`web/dist` is not gitignored (the ignore files still list CRA's `/build`), so don't commit it after a build.
-
-There is no test or lint setup. The `eslintConfig` block in `package.json` and most of `web/README.md` are leftovers from Create React App; the project has since moved to Vite.
+There is no test or lint setup.
 
 Terraform, from `terraform/` (CI fails on unformatted files):
 
@@ -36,7 +34,7 @@ terraform plan    # needs TF_VAR_domain_name and TF_VAR_bucket_name
 - Files in `assets/` are cached for a year because Vite puts a content hash in their names; everything else is `no-cache`. Anything in the bucket that is not in `web/dist` is deleted.
 - The Terraform version is pinned in both workflows; keep them in sync.
 
-`.github/workflows/preview.yml` publishes pull requests that touch `web/**` to GitHub Pages at `https://antoinedelia.github.io/jardin-clos/pr-preview/pr-<number>/`, comments the link on the PR and removes the preview when it closes. Forks are skipped.
+`.github/workflows/preview.yml` publishes pull requests that touch `web/**` to GitHub Pages at `https://antoinedelia.github.io/jardin-clos/pr-preview/pr-<number>/`, and comments the link on the PR. Forks are skipped. `preview-cleanup.yml` removes the preview when the PR closes; it uses `pull_request_target`, so it must never check out or run code from the PR.
 
 - Previews are served from a subfolder: the workflow passes `--base` to Vite, and the router reads it through `import.meta.env.BASE_URL`. Don't hardcode root-absolute URLs (`/something`) in JSX outside of router links.
 - Previews live on the `gh-pages` branch. Its root `404.html` makes deep links work and exists only on that branch, so don't delete or force-push over it.
