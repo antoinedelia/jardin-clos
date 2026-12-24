@@ -1,1 +1,0 @@
-import{t}from"./jsx-runtime-Bf_n5NIm.js";var e=t();function n({img:t,sizes:n,...r}){return e.jsx(`img`,{src:t.src,srcSet:t.srcset,sizes:n,width:t.w,height:t.h,...r})}export{n as t};
