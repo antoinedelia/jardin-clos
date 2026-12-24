@@ -198,7 +198,7 @@ jobs:
         [ -n "$script" ]
         for _ in $(seq 30); do
           if curl -fsS --max-time 10 "$SITE/" | grep -qF "$script"; then
-            # Missing files are served as index.html with a 200, so check the type too
+            # Checks the script itself too, a page alone would show nothing interactive
             type=$(curl -fsS --max-time 10 -o /dev/null -w '%{content_type}' "$SITE$script")
             echo "$SITE serves $script ($type)"
             [[ "$type" == *javascript* ]] && exit 0

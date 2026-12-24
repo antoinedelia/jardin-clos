@@ -20,14 +20,6 @@ export const pagePaths = LANGUAGES.flatMap((lang) => Object.values(pages).map((p
 // Only used to build 404.html
 export const NOT_FOUND_PATH = '/404/';
 
-// Addresses from before the French pages had French names
-export const legacyPaths = {
-  '/house': pages.house.fr,
-  '/rooms': pages.rooms.fr,
-  '/surroundings': pages.surroundings.fr,
-  '/prices': pages.prices.fr,
-};
-
 export function getLanguage(pathname) {
   return /^\/en(\/|$)/.test(pathname) ? 'en' : 'fr';
 }

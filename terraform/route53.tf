@@ -32,3 +32,15 @@ resource "aws_route53_record" "record_cloudfront" {
     evaluate_target_health = true
   }
 }
+
+resource "aws_route53_record" "www" {
+  name    = "www.${var.domain_name}"
+  type    = "A"
+  zone_id = data.aws_route53_zone.zone.zone_id
+
+  alias {
+    name                   = aws_cloudfront_distribution.dist.domain_name
+    zone_id                = aws_cloudfront_distribution.dist.hosted_zone_id
+    evaluate_target_health = true
+  }
+}

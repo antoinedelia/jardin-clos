@@ -1,3 +1,10 @@
+resource "aws_cloudfront_function" "redirects" {
+  name    = "jardin-clos-redirects"
+  runtime = "cloudfront-js-2.0"
+  comment = "Redirects www, old addresses and missing trailing slashes"
+  code    = file("${path.module}/redirects.js")
+}
+
 resource "aws_cloudfront_distribution" "dist" {
   origin {
     domain_name = aws_s3_bucket_website_configuration.site.website_endpoint
@@ -18,7 +25,7 @@ resource "aws_cloudfront_distribution" "dist" {
     }
   }
 
-  aliases = [var.domain_name]
+  aliases = [var.domain_name, "www.${var.domain_name}"]
 
   default_cache_behavior {
     allowed_methods  = ["GET", "HEAD"]
@@ -35,6 +42,11 @@ resource "aws_cloudfront_distribution" "dist" {
     min_ttl                = 0
     default_ttl            = 3600
     max_ttl                = 86400
+
+    function_association {
+      event_type   = "viewer-request"
+      function_arn = aws_cloudfront_function.redirects.arn
+    }
   }
 
   viewer_certificate {
@@ -45,7 +57,7 @@ resource "aws_cloudfront_distribution" "dist" {
   custom_error_response {
     error_code            = "404"
     error_caching_min_ttl = 0
-    response_code         = "200"
-    response_page_path    = "/index.html"
+    response_code         = "404"
+    response_page_path    = "/404.html"
   }
 }
