@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Preview not found</title>
+    <script>
+      // GitHub Pages only supports one 404 page per site. For a deep link into a
+      // preview (e.g. pr-preview/pr-1/rooms), load that preview's index.html
+      // without changing the URL, so its router can handle the path.
+      const match = location.pathname.match(/^.*\/pr-preview\/pr-\d+\//);
+      if (match) {
+        fetch(match[0] + 'index.html').then(async (response) => {
+          if (!response.ok) return;
+          const html = await response.text();
+          document.open();
+          document.write(html);
+          document.close();
+        });
+      }
+    </script>
+  </head>
+  <body>
+    <p>There is no preview here. It may have been removed when its pull request was closed.</p>
+  </body>
+</html>
