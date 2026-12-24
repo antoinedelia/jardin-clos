@@ -17,7 +17,7 @@ npm run preview   # serves the production build
 
 `web/dist` is not gitignored (the ignore files still list CRA's `/build`), so don't commit it after a build.
 
-There is no working test or lint setup. `Home.test.js`, `setupTests.js`, the `eslintConfig` block and most of `web/README.md` are leftovers from Create React App; the project has since moved to Vite, and neither a test runner nor ESLint is installed.
+There is no test or lint setup. The `eslintConfig` block in `package.json` and most of `web/README.md` are leftovers from Create React App; the project has since moved to Vite.
 
 Terraform, from `terraform/` (CI fails on unformatted files):
 
