@@ -29,11 +29,12 @@ terraform plan    # needs TF_VAR_domain_name and TF_VAR_bucket_name
 
 ## Deployment
 
-`.github/workflows/main.yml` runs on pushes to `main` and on pull requests, and only acts on whichever of `web/**` or `terraform/**` changed.
-
-- Production deploys (S3 sync, CloudFront invalidation, `terraform apply`) only run on a push to `main`. Pull requests only build and plan.
+- `.github/workflows/ci.yml` runs on every pull request: web build, Terraform format and validation, and a `terraform plan` when `terraform/` changed (skipped for Dependabot and forks, which can't access the AWS secrets).
+- `.github/workflows/deploy.yml` runs on pushes to `main`, or manually from the Actions tab. **Merging a change to `terraform/` applies it automatically**, before the web deploy, so review the plan on the pull request.
+- What to deploy is decided by comparing `web/` and `terraform/` with the last successful push deploy, so changes from a failed deploy are included in the next one.
 - `main` is protected by a GitHub ruleset with no bypass: every change goes through a pull request, direct and force pushes are rejected.
-- The sync uses `--delete`, so anything in the bucket that is not in `web/dist` is removed.
+- Files in `assets/` are cached for a year because Vite puts a content hash in their names; everything else is `no-cache`. Anything in the bucket that is not in `web/dist` is deleted.
+- The Terraform version is pinned in both workflows; keep them in sync.
 
 `.github/workflows/preview.yml` publishes pull requests that touch `web/**` to GitHub Pages at `https://antoinedelia.github.io/jardin-clos/pr-preview/pr-<number>/`, comments the link on the PR and removes the preview when it closes. Forks are skipped.
 
