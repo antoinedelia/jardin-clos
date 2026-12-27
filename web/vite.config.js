@@ -12,11 +12,13 @@ const photos = imagetools({
   ),
 });
 
-export default defineConfig(({ isPreview }) => ({
+export default defineConfig(({ mode }) => ({
   base: basePath,
-  // The production build is plain files, so serve them like the host does
-  plugins: isPreview ? [] : [photos, reactRouter()],
-  appType: isPreview ? 'mpa' : undefined,
+  // npm run preview: the production build is plain files, so serve them like the
+  // host does. Not based on isPreview, as React Router also starts a preview
+  // server during the build, to render the pages.
+  plugins: mode === 'static' ? [] : [photos, reactRouter()],
+  appType: mode === 'static' ? 'mpa' : undefined,
   server: {
     port: 3000,
     open: true,
