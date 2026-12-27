@@ -37,6 +37,7 @@ Where to go when something changes in real life. Paths are relative to [`web/src
 | **A room price** | `rooms.js`, then `priceRange` in `pageMeta.js`, and the `meta_*_description` texts in `i18n.js` that quote it |
 | Extra bed price, room size | `rooms.js` (sizes are also quoted in `i18n.js`) |
 | Phone, email, address | `contactDetails.js` (the map in `Contact/Contact.jsx` has its own coordinates) |
+| Closure dates | `closure.js`: the notice disappears by itself on the reopening date, `null` removes it |
 | Check-in and check-out times | `check_in` and `check_out` in `i18n.js`, and `pageMeta.js` |
 | Any wording | `i18n.js`, **in both languages** |
 | Guest reviews | `Home/Home.jsx`, with their texts in `i18n.js` |

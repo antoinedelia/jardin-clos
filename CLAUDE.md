@@ -54,6 +54,8 @@ terraform plan    # needs TF_VAR_domain_name and TF_VAR_bucket_name
 - Strings used with `<Trans>` (see `Prices.jsx`) contain indexed tags such as `<1>…</1>`, which refer to the position of the child node in the JSX. Changing the JSX structure means updating the indexes in both languages.
 - Photo descriptions are the `photo_*` keys, used as `alt` text and as captions in the lightbox.
 
+**Closure.** `src/closure.js` holds the dates when the house is closed, used by the notice under the header, the booking band and the structured data. Its texts are the `closure_*` keys.
+
 **Rooms.** `src/rooms.js` holds the prices, sizes, key facts and photos used by Home, Rooms, Room and Prices. A room's `id` is also the name of its page in `pages.js`, and both rooms share the `Room` component. `/chambres/` only shows cards (`RoomCards`), so that the texts aren't on two pages. Phone, email and address are in `src/contactDetails.js`.
 
 **Photos.** Import them with `?photo` (`import photo from './photo.jpg?photo'`) and show them with `<Photo img={photo} sizes="...">`. The build then makes WebP files in several widths, as set in `vite.config.js`.
