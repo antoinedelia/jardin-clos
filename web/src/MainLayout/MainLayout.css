@@ -8,6 +8,14 @@
   flex: 1;
 }
 
+.closure {
+  padding-block: 12px;
+  background-color: var(--mui-palette-secondary-light);
+  border-bottom: 1px solid var(--mui-palette-divider);
+  text-align: center;
+  text-wrap: balance;
+}
+
 .booking {
   padding-block: clamp(40px, 6vw, 64px);
   background-color: var(--mui-palette-secondary-light);

@@ -1,5 +1,6 @@
 import translations from './i18n';
 import contactDetails from './contactDetails';
+import { getClosureSchema } from './closure';
 import { LANGUAGES, SITE_URL, getLanguage, getPageName, pages } from './pages';
 import shareImage from './images/home/home-4.jpg';
 
@@ -37,6 +38,7 @@ function getBusiness(t, url) {
     checkinTime: '17:00',
     checkoutTime: '11:00',
     numberOfRooms: 2,
+    ...getClosureSchema(),
     petsAllowed: false,
     amenityFeature: ['amenity_pool', 'amenity_garden', 'breakfast_included'].map((name) => ({
       '@type': 'LocationFeatureSpecification',

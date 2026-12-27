@@ -14,6 +14,8 @@ const photos = imagetools({
 
 export default defineConfig(({ mode }) => ({
   base: basePath,
+  // For what depends on the date of the build, see src/closure.js
+  define: { __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10)) },
   // npm run preview: the production build is plain files, so serve them like the
   // host does. Not based on isPreview, as React Router also starts a preview
   // server during the build, to render the pages.
