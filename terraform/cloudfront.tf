@@ -1,20 +1,23 @@
 resource "aws_cloudfront_function" "redirects" {
   name    = "jardin-clos-redirects"
   runtime = "cloudfront-js-2.0"
-  comment = "Redirects www, old addresses and missing trailing slashes"
+  comment = "Redirects www, old addresses and missing trailing slashes, and serves folder indexes"
   code    = file("${path.module}/redirects.js")
+}
+
+resource "aws_cloudfront_origin_access_control" "site" {
+  name                              = "jardinclos-fr-site"
+  description                       = "Signed access from CloudFront to the private website bucket"
+  origin_access_control_origin_type = "s3"
+  signing_behavior                  = "always"
+  signing_protocol                  = "sigv4"
 }
 
 resource "aws_cloudfront_distribution" "dist" {
   origin {
-    domain_name = aws_s3_bucket_website_configuration.site.website_endpoint
-    origin_id   = aws_s3_bucket.site.id
-    custom_origin_config {
-      http_port              = "80"
-      https_port             = "443"
-      origin_protocol_policy = "http-only"
-      origin_ssl_protocols   = ["TLSv1", "TLSv1.1", "TLSv1.2"]
-    }
+    domain_name              = aws_s3_bucket.site.bucket_regional_domain_name
+    origin_id                = aws_s3_bucket.site.id
+    origin_access_control_id = aws_cloudfront_origin_access_control.site.id
   }
   enabled             = true
   default_root_object = "index.html"

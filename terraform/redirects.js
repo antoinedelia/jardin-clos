@@ -21,7 +21,11 @@ function handler(event) {
   if (lastPart && !lastPart.includes('.')) path += '/';
   path = MOVED[path] || path;
 
-  if (host === officialHost && path === request.uri) return request;
+  if (host === officialHost && path === request.uri) {
+    // S3 only knows files, not folders
+    if (path.endsWith('/')) request.uri = `${path}index.html`;
+    return request;
+  }
 
   return {
     statusCode: 301,
